@@ -18,6 +18,7 @@
   --nav-bg:rgba(28,28,30,0.85); --bubble-self:#0a84ff; --bubble-other:#262628;
   --bubble-self-text:#ffffff; --bubble-other-text:#ffffff;
   --zika-border:#ff4d4d; --action-bg:#2c2c2e; --music-bg:#1a2a3a; --call-bg:#1a3320;
+  --success:#34c759;
 }
 [data-theme="light"]{
   --bg-main:#f2f2f7; --bg-card:#ffffff; --bg-card-hover:#f9f9f9;
@@ -26,6 +27,7 @@
   --nav-bg:rgba(255,255,255,0.85); --bubble-self:#007aff; --bubble-other:#e5e5ea;
   --bubble-self-text:#ffffff; --bubble-other-text:#000000;
   --zika-border:#ff3b30; --action-bg:#e5e5ea; --music-bg:#e1f0ff; --call-bg:#e3f9e5;
+  --success:#34c759;
 }
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;justify-content:center;overflow:hidden;transition:background-color .3s,color .3s}
@@ -47,13 +49,14 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
 .home-grid-top{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem}
 @media(max-width:768px){.home-grid-top{grid-template-columns:1fr}}
 
-/* 1. 头像交互卡片 (点击可进设置) */
-.card-main{background:var(--bg-card);border-radius:2rem;padding:3rem 2rem;display:flex;align-items:center;justify-content:center;gap:3rem;position:relative;min-height:250px;cursor:pointer}
-.avatar-box{display:flex;flex-direction:column;align-items:center;gap:1rem;transition:transform 0.2s}
+/* 1. 头像交互卡片 */
+.card-main{background:var(--bg-card);border-radius:2rem;padding:3rem 2rem;display:flex;align-items:center;justify-content:center;gap:3rem;position:relative;min-height:250px}
+.avatar-box{display:flex;flex-direction:column;align-items:center;gap:0.5rem;transition:transform 0.2s;cursor:pointer}
 .avatar-box:hover{transform:translateY(-5px)}
 .avatar-box .av{width:100px;height:100px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:2.5rem;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,0.3)}
 .avatar-box .av img{width:100%;height:100%;object-fit:cover}
 .avatar-box .name{background:var(--border);padding:0.4rem 1.2rem;border-radius:20px;font-size:0.85rem;font-weight:600;color:var(--text-main)}
+.avatar-box .hint{font-size:0.65rem;color:var(--text-sub);}
 .heart-icon{font-size:2rem;color:var(--border);margin-top:-30px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.2))}
 
 /* 2. 右侧信息小卡片 */
@@ -64,21 +67,13 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
 .card-small p{font-size:1.3rem;font-weight:600;color:var(--text-main);position:relative;z-index:2}
 .card-small .bg-icon{position:absolute;right:-10px;bottom:-15px;font-size:5rem;font-weight:800;color:var(--border);opacity:0.3;z-index:1}
 
-/* 3. 中间横幅 */
-.banner{background:var(--bg-card);border-radius:1.5rem;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between}
-.banner-left{display:flex;align-items:center;gap:1rem}
-.banner-dot{width:40px;height:40px;border-radius:50%;background:var(--text-main)}
-.banner p{font-size:0.95rem;color:var(--text-sub);font-weight:500}
-.btn-punch{background:var(--text-main);color:var(--text-dark);border:none;padding:0.8rem 2rem;border-radius:2rem;font-weight:700;font-size:0.95rem;cursor:pointer;transition:transform 0.1s}
-.btn-punch:active{transform:scale(0.95)}
-
-/* 4. 功能矩阵 */
+/* 4. 功能矩阵 (精简为4个) */
 .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:1rem}
 @media(max-width:768px){.feature-grid{grid-template-columns:repeat(4,1fr);gap:0.8rem}}
-.feature-item{background:var(--bg-card);border-radius:1.2rem;padding:1.5rem 1rem;display:flex;flex-direction:column;align-items:center;gap:0.8rem;cursor:pointer;position:relative;transition:transform 0.2s}
+.feature-item{background:var(--bg-card);border-radius:1.2rem;padding:2rem 1rem;display:flex;flex-direction:column;align-items:center;gap:0.8rem;cursor:pointer;position:relative;transition:transform 0.2s}
 .feature-item:hover{transform:translateY(-5px);background:var(--bg-card-hover)}
-.feature-icon{font-size:2rem;color:var(--text-main)}
-.feature-name{font-size:0.85rem;font-weight:600;color:var(--text-sub)}
+.feature-icon{font-size:2.5rem;color:var(--text-main)}
+.feature-name{font-size:0.9rem;font-weight:600;color:var(--text-sub)}
 .badge{position:absolute;top:10px;right:10px;background:var(--text-sub);color:var(--bg-main);font-size:0.65rem;padding:0.1rem 0.4rem;border-radius:10px;font-weight:700}
 
 /* 底部 Dock 栏 */
@@ -97,7 +92,8 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
 .zika-group{background:var(--bg-card);border-radius:1.5rem;padding:1.5rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background 0.2s}
 .zika-group:hover{background:var(--bg-card-hover)}
 .zika-group-left{display:flex;align-items:center;gap:1.2rem}
-.zika-group-icon{width:48px;height:48px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--text-main)}
+.zika-group-icon{width:48px;height:48px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--text-main);overflow:hidden;}
+.zika-group-icon img{width:100%;height:100%;object-fit:cover;}
 .zika-group-info h4{font-size:1rem;font-weight:600;color:var(--text-main);margin-bottom:0.3rem}
 .zika-group-info p{font-size:0.75rem;color:var(--text-sub)}
 .zika-group-count{font-size:1rem;color:var(--text-sub)}
@@ -122,7 +118,7 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
 .settings-left p{font-size:0.75rem;color:var(--text-sub)}
 .switch{width:50px;height:28px;background:var(--border);border-radius:20px;position:relative;cursor:pointer;transition:background 0.3s;flex-shrink:0;}
 .switch::after{content:'';position:absolute;top:2px;left:2px;width:24px;height:24px;background:#fff;border-radius:50%;transition:left 0.3s}
-.switch.on{background:#34c759}
+.switch.on{background:var(--success)}
 .switch.on::after{left:24px}
 
 /* 输入框和按钮 */
@@ -133,10 +129,11 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
 .btn-sm.danger { background:var(--accent); color:#fff; }
 
 /* 角色列表项 */
-.role-item { display:flex; align-items:center; gap:1rem; padding:0.8rem; background:var(--bg-main); border-radius:1rem; border:1px solid var(--border); }
+.role-item { display:flex; align-items:center; gap:1rem; padding:1rem; background:var(--bg-main); border-radius:1rem; border:1px solid var(--border); margin-bottom:0.8rem; flex-wrap:wrap; }
 .role-av { width:50px; height:50px; border-radius:50%; background:var(--border); display:flex; align-items:center; justify-content:center; overflow:hidden; font-size:1.2rem; cursor:pointer; flex-shrink:0; }
 .role-av img { width:100%; height:100%; object-fit:cover; }
-.role-info { flex:1; display:flex; gap:0.5rem; align-items:center; }
+.role-info { flex:1; display:flex; gap:0.5rem; align-items:center; min-width:150px; }
+.role-actions { display:flex; gap:0.5rem; width:100%; justify-content:flex-end; margin-top:0.5rem; border-top:1px dashed var(--border); padding-top:0.8rem;}
 
 /* 主动消息配置区 */
 .config-box { background: var(--bg-main); border-radius: 1rem; padding: 1rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 1rem; }
@@ -208,16 +205,19 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
   <!-- ================= 视图1：主页 ================= -->
   <div class="view active" id="view-home">
     <div class="home-grid-top">
-      <!-- 点击卡片区域直接进入设置去改名字和头像 -->
-      <div class="card-main" onclick="showView('settings')">
-        <div class="avatar-box">
+      <div class="card-main">
+        <!-- 点左边：进聊天 -->
+        <div class="avatar-box" onclick="showView('chat')">
           <div class="av" id="homeOtherAv">?</div>
           <div class="name" id="homeOtherName">未命名</div>
+          <div class="hint">点击进入聊天</div>
         </div>
         <div class="heart-icon">🤍</div>
-        <div class="avatar-box">
+        <!-- 点右边：改我的资料 -->
+        <div class="avatar-box" onclick="showView('settings')">
           <div class="av" id="homeMyAv">我</div>
           <div class="name" id="homeMyName">我</div>
+          <div class="hint">修改我的资料</div>
         </div>
       </div>
 
@@ -227,34 +227,29 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
           <p id="homeQuote">暂无字卡</p>
           <div class="bg-icon">“</div>
         </div>
-        <div class="card-small">
-          <h3>已摸鱼</h3>
-          <p>24 天</p>
-          <div class="bg-icon">💬</div>
+        <div class="card-small" onclick="showView('letters')">
+          <h3>未读信件</h3>
+          <p id="homeUnreadLetters">0 封</p>
+          <div class="bg-icon">✉️</div>
         </div>
       </div>
     </div>
 
-    <div class="banner">
-      <div class="banner-left">
-        <div class="banner-dot"></div>
-        <p>和 TA 一起摸鱼 · 今天也要甜甜的</p>
+    <!-- 精简为 4 个实用功能 -->
+    <div class="feature-grid" style="margin-top:2rem;">
+      <div class="feature-item" onclick="showView('chat')">
+        <div class="feature-icon">💬</div><div class="feature-name">聊天</div>
       </div>
-      <button class="btn-punch" onclick="toast('打卡成功')">打卡</button>
-    </div>
-
-    <div class="feature-grid">
-      <div class="feature-item" onclick="showView('chat')"><div class="feature-icon">💬</div><div class="feature-name">聊天</div></div>
-      <div class="feature-item" onclick="toast('群聊功能开发中')"><div class="feature-icon">👥</div><div class="feature-name">群聊</div></div>
-      <div class="feature-item" onclick="showView('home')"><div class="feature-icon">🏠</div><div class="feature-name">主页</div></div>
       <div class="feature-item" onclick="showView('letters')">
         <div class="feature-icon">✉️</div><div class="feature-name">信箱</div>
         <div class="badge" id="badgeLetters" style="background:var(--accent);color:#fff;display:none;">0</div>
       </div>
-      <div class="feature-item" onclick="toast('朋友圈功能开发中')"><div class="feature-icon">💬</div><div class="feature-name">朋友圈</div></div>
-      <div class="feature-item" onclick="showView('zika')"><div class="feature-icon">📅</div><div class="feature-name">字卡库</div></div>
-      <div class="feature-item" onclick="toast('纪念功能开发中')"><div class="feature-icon">🤍</div><div class="feature-name">纪念</div></div>
-      <div class="feature-item" onclick="showView('settings')"><div class="feature-icon">⚙️</div><div class="feature-name">设置</div></div>
+      <div class="feature-item" onclick="showView('zika')">
+        <div class="feature-icon">📇</div><div class="feature-name">字卡库</div>
+      </div>
+      <div class="feature-item" onclick="showView('settings')">
+        <div class="feature-icon">⚙️</div><div class="feature-name">设置</div>
+      </div>
     </div>
   </div>
 
@@ -318,13 +313,10 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
 
   <!-- ================= 视图5：设置 ================= -->
   <div class="view" id="view-settings">
-    
-    <!-- 我的资料 -->
     <div class="settings-group">
       <div class="settings-title">我的资料</div>
       <div class="settings-item">
         <div class="settings-left"><h4>我的昵称</h4></div>
-        <!-- 改为了 oninput，实时修改 -->
         <input type="text" class="input-text" id="myNameInput" placeholder="输入昵称..." oninput="updateMyName(this.value)">
       </div>
       <div class="settings-item" style="border:none;padding-bottom:0;">
@@ -334,17 +326,15 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
       </div>
     </div>
 
-    <!-- 角色管理 -->
+    <!-- 核心：在这里选择和谁聊天 -->
     <div class="settings-group">
       <div class="settings-title" style="display:flex;justify-content:space-between;">
-        <span>角色管理</span>
-        <!-- 点击这里加人 -->
-        <button class="btn-sm primary" onclick="addNewRole()">+ 新增角色</button>
+        <span>角色管理 & 切换对象</span>
+        <button class="btn-sm primary" onclick="addNewRole()">+ 新增</button>
       </div>
-      <div id="roleListContainer" style="display:flex;flex-direction:column;gap:0.8rem;"></div>
+      <div id="roleListContainer"></div>
     </div>
 
-    <!-- 主动消息设置 -->
     <div class="settings-group">
       <div class="settings-item" style="border-bottom:none;padding-bottom:0;">
         <div class="settings-left">
@@ -361,19 +351,16 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
             <!-- JS注入 -->
           </select>
         </div>
-        
         <div class="config-row">
           <label>发送频率</label>
           <input type="range" id="freqRange" min="1" max="60" step="1" oninput="updateActiveConfig()">
           <span id="freqVal" style="font-size:0.9rem;width:40px;text-align:right;">5分钟</span>
         </div>
-        
         <div class="config-row">
           <label>每次最少发</label>
           <input type="number" id="minCards" min="1" max="5" onchange="updateActiveConfig()">
           <span style="font-size:0.9rem;color:var(--text-sub);">条</span>
         </div>
-        
         <div class="config-row">
           <label>每次最多发</label>
           <input type="number" id="maxCards" min="1" max="10" onchange="updateActiveConfig()">
@@ -382,7 +369,6 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
       </div>
     </div>
 
-    <!-- 测试写信功能 -->
     <div class="settings-group">
       <div class="settings-title">测试收信</div>
       <div class="settings-item" style="border:none;padding:0;">
@@ -400,7 +386,7 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
     <div class="dock-nav">
       <button class="dock-item" onclick="showView('chat')">📱<span>聊天</span></button>
       <button class="dock-item" onclick="showView('letters')">✉️<span>信箱</span></button>
-      <button class="dock-item" onclick="showView('zika')">📄<span>字卡</span></button>
+      <button class="dock-item" onclick="showView('zika')">📇<span>字卡</span></button>
       <button class="dock-item" onclick="showView('settings')">⚙️<span>设置</span></button>
     </div>
     <button class="dock-theme" onclick="toggleTheme()">☀️</button>
@@ -467,7 +453,7 @@ function initDefault() {
   state.currentChatId = id;
 }
 
-const STORAGE_KEY = 'mochi_dashboard_v6';
+const STORAGE_KEY = 'mochi_dashboard_v8';
 function loadData(){
   let d = localStorage.getItem(STORAGE_KEY);
   if(d){ 
@@ -479,6 +465,10 @@ function loadData(){
           if(!c.active) c.active = { enabled: true, freq: 5, min: 1, max: 2, lastTime: Date.now() };
           if(!c.letters) c.letters = [];
         });
+        // 确保当前选择的角色存在
+        if(!state.cards.find(c => c.id === state.currentChatId)) {
+          state.currentChatId = state.cards[0].id;
+        }
       } else { initDefault(); }
     }catch(e){ initDefault(); } 
   } else { initDefault(); }
@@ -494,7 +484,6 @@ function showView(viewId) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + viewId).classList.add('active');
   
-  // 更新底部导航高亮
   document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
   if(viewId === 'chat') document.querySelectorAll('.dock-item')[0].classList.add('active');
   if(viewId === 'letters') document.querySelectorAll('.dock-item')[1].classList.add('active');
@@ -508,6 +497,97 @@ function showView(viewId) {
   if(viewId === 'settings') renderSettings();
   if(viewId === 'zika') updateZikaCounts();
   if(viewId === 'letters') { backToLetterList(); renderLetterList(); }
+}
+
+// ================= 设置与角色管理 =================
+function renderSettings() {
+  document.getElementById('myNameInput').value = state.myName;
+  
+  let box = document.getElementById('roleListContainer');
+  box.innerHTML = state.cards.map(c => {
+    let isCurrent = c.id === state.currentChatId;
+    return `
+    <div class="role-item" style="border-color:${isCurrent ? 'var(--success)' : 'var(--border)'};">
+      <div class="role-av" onclick="document.getElementById('avInput-${c.id}').click()">
+        ${c.avatar ? `<img src="${c.avatar}">` : c.name.charAt(0)}
+      </div>
+      <input type="file" id="avInput-${c.id}" accept="image/*" style="display:none;" onchange="updateRoleAvatar('${c.id}', event)">
+      
+      <div class="role-info">
+        <input type="text" class="input-text" value="${c.name}" oninput="updateRoleName('${c.id}', this.value)" placeholder="输入名字">
+      </div>
+      
+      <div class="role-actions">
+        ${isCurrent 
+          ? `<span style="color:var(--success);font-weight:700;font-size:0.9rem;margin-right:auto;">✅ 当前聊天对象</span>` 
+          : `<button class="btn-sm primary" onclick="setCurrentChat('${c.id}')">设为聊天对象</button>`}
+        <button class="btn-sm danger" onclick="deleteRole('${c.id}')">删除</button>
+      </div>
+    </div>
+  `}).join('');
+
+  let sel = document.getElementById('activeRoleSelect');
+  sel.innerHTML = state.cards.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  sel.value = state.currentChatId;
+  renderActiveConfig();
+}
+
+// 设置当前聊天对象
+function setCurrentChat(id) {
+  state.currentChatId = id;
+  saveData();
+  renderSettings(); // 刷新设置页状态
+  updateHome(); // 刷新主页
+  toast('已切换聊天对象');
+}
+
+function updateMyName(v){ state.myName = v.trim() || '我'; saveData(); updateHome(); }
+function updateMyAvatar(e){
+  let f = e.target.files[0]; if(!f) return;
+  let r = new FileReader();
+  r.onload = ev => { state.myAvatar = ev.target.result; saveData(); toast('头像已更新'); };
+  r.readAsDataURL(f);
+}
+
+function addNewRole() {
+  let id = Date.now().toString();
+  state.cards.push({ 
+    id, name: '新角色', avatar: null, zikas: [], messages: [], letters: [],
+    active: { enabled: true, freq: 5, min: 1, max: 2, lastTime: Date.now() } 
+  });
+  state.currentChatId = id;
+  saveData(); renderSettings(); toast('已新增角色并设为当前对象');
+}
+
+function deleteRole(id) {
+  if(state.cards.length <= 1) return toast('至少保留一个角色');
+  state.cards = state.cards.filter(c => c.id !== id);
+  if(state.currentChatId === id) state.currentChatId = state.cards[0].id;
+  saveData(); renderSettings(); updateHome();
+}
+
+function updateRoleName(id, val) {
+  let c = state.cards.find(c => c.id === id);
+  if(c) { 
+    c.name = val.trim() || '未命名'; 
+    saveData(); 
+    updateHome(); 
+    let sel = document.getElementById('activeRoleSelect');
+    if(sel) {
+      let opt = Array.from(sel.options).find(o => o.value === id);
+      if(opt) opt.text = c.name;
+    }
+  }
+}
+
+function updateRoleAvatar(id, e) {
+  let f = e.target.files[0]; if(!f) return;
+  let r = new FileReader();
+  r.onload = ev => {
+    let c = state.cards.find(c => c.id === id);
+    if(c) { c.avatar = ev.target.result; saveData(); renderSettings(); updateHome(); }
+  };
+  r.readAsDataURL(f);
 }
 
 // ================= 信箱逻辑 =================
@@ -531,7 +611,7 @@ function renderLetterList() {
     return `
       <div class="zika-group" onclick="openLetterDetail('${c.id}')">
         <div class="zika-group-left">
-          <div class="zika-group-icon" style="background:none;">${av}</div>
+          <div class="zika-group-icon">${av}</div>
           <div class="zika-group-info">
             <h4>${c.name}</h4>
             <p>共 ${c.letters ? c.letters.length : 0} 封信</p>
@@ -664,6 +744,11 @@ function updateHome() {
   document.getElementById('homeQuote').textContent = pool.length ? pool[Math.floor(Math.random()*pool.length)] : '暂无字卡';
   
   let unread = getTotalUnreadLetters();
+  
+  // 更新主页文字
+  document.getElementById('homeUnreadLetters').textContent = unread + ' 封';
+
+  // 更新角标
   let badge = document.getElementById('badgeLetters');
   if(unread > 0) {
     badge.style.display = 'block';
@@ -757,83 +842,6 @@ function triggerCall(chat) {
 }
 function closeModal() { document.getElementById('modalBox').classList.remove('show'); }
 function endCall() { document.getElementById('floatingCall').classList.remove('show'); clearInterval(fcTimer); toast('通话已结束'); }
-
-// ================= 设置逻辑 =================
-function renderSettings() {
-  document.getElementById('myNameInput').value = state.myName;
-  
-  let box = document.getElementById('roleListContainer');
-  box.innerHTML = state.cards.map(c => `
-    <div class="role-item">
-      <div class="role-av" onclick="document.getElementById('avInput-${c.id}').click()">
-        ${c.avatar ? `<img src="${c.avatar}">` : c.name.charAt(0)}
-      </div>
-      <input type="file" id="avInput-${c.id}" accept="image/*" style="display:none;" onchange="updateRoleAvatar('${c.id}', event)">
-      
-      <div class="role-info">
-        <!-- 改为 oninput 实时生效 -->
-        <input type="text" class="input-text" value="${c.name}" oninput="updateRoleName('${c.id}', this.value)" placeholder="输入名字">
-      </div>
-      
-      <button class="btn-sm danger" onclick="deleteRole('${c.id}')">删除</button>
-    </div>
-  `).join('');
-
-  let sel = document.getElementById('activeRoleSelect');
-  sel.innerHTML = state.cards.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-  sel.value = state.currentChatId;
-  renderActiveConfig();
-}
-
-function updateMyName(v){ state.myName = v.trim() || '我'; saveData(); updateHome(); }
-function updateMyAvatar(e){
-  let f = e.target.files[0]; if(!f) return;
-  let r = new FileReader();
-  r.onload = ev => { state.myAvatar = ev.target.result; saveData(); toast('头像已更新'); };
-  r.readAsDataURL(f);
-}
-
-function addNewRole() {
-  let id = Date.now().toString();
-  state.cards.push({ 
-    id, name: '新角色', avatar: null, zikas: [], messages: [], letters: [],
-    active: { enabled: true, freq: 5, min: 1, max: 2, lastTime: Date.now() } 
-  });
-  state.currentChatId = id;
-  saveData(); renderSettings(); toast('已新增角色，请修改名字');
-}
-
-function deleteRole(id) {
-  if(state.cards.length <= 1) return toast('至少保留一个角色');
-  state.cards = state.cards.filter(c => c.id !== id);
-  if(state.currentChatId === id) state.currentChatId = state.cards[0].id;
-  saveData(); renderSettings(); updateHome();
-}
-
-function updateRoleName(id, val) {
-  let c = state.cards.find(c => c.id === id);
-  if(c) { 
-    c.name = val.trim() || '未命名'; 
-    saveData(); 
-    // 不重新渲染设置页，防止打断输入，只更新主页和选择框
-    updateHome(); 
-    let sel = document.getElementById('activeRoleSelect');
-    if(sel) {
-      let opt = Array.from(sel.options).find(o => o.value === id);
-      if(opt) opt.text = c.name;
-    }
-  }
-}
-
-function updateRoleAvatar(id, e) {
-  let f = e.target.files[0]; if(!f) return;
-  let r = new FileReader();
-  r.onload = ev => {
-    let c = state.cards.find(c => c.id === id);
-    if(c) { c.avatar = ev.target.result; saveData(); renderSettings(); updateHome(); }
-  };
-  r.readAsDataURL(f);
-}
 
 // ================= 主动消息设置 =================
 function renderActiveConfig() {
