@@ -11,6 +11,7 @@
 <link rel="icon" id="favicon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📇</text></svg>">
 <link rel="manifest" id="webManifest">
 <style>
+/* 前面的CSS样式保持不变，为了节省篇幅，这里只贴出新增的部分，请直接覆盖全部代码 */
 :root{
   --bg-main:#000000; --bg-card:#141414; --bg-card-hover:#1c1c1e;
   --text-main:#ffffff; --text-sub:#8e8e93; --text-dark:#000000;
@@ -29,25 +30,15 @@
 }
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;justify-content:center;overflow:hidden;transition:background-color .3s,color .3s}
-
-/* 大屏容器 */
 .app-container{width:100%;max-width:1200px;height:100%;display:flex;flex-direction:column;position:relative;padding:1.5rem;padding-bottom:100px}
-
-/* 顶部状态栏区域 */
 .top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-shrink:0}
 .top-bar .logo{font-size:1.2rem;font-weight:700;letter-spacing:0.5px}
 .top-bar .right-tools{display:flex;align-items:center;gap:1rem;font-size:0.9rem;color:var(--text-sub)}
-
-/* 视图切换 */
 .view{display:none;flex:1;overflow-y:auto;flex-direction:column;gap:1.5rem;padding-bottom:2rem;animation:fadeIn .2s}
 .view.active{display:flex}
 @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-
-/* 主页网格布局 */
 .home-grid-top{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem}
 @media(max-width:768px){.home-grid-top{grid-template-columns:1fr}}
-
-/* 1. 头像交互卡片 */
 .card-main{background:var(--bg-card);border-radius:2rem;padding:3rem 2rem;display:flex;align-items:center;justify-content:center;gap:3rem;position:relative;min-height:250px}
 .avatar-box{display:flex;flex-direction:column;align-items:center;gap:1rem;cursor:pointer;transition:transform 0.2s}
 .avatar-box:hover{transform:translateY(-5px)}
@@ -55,24 +46,18 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
 .avatar-box .av img{width:100%;height:100%;object-fit:cover}
 .avatar-box .name{background:var(--border);padding:0.4rem 1.2rem;border-radius:20px;font-size:0.85rem;font-weight:600;color:var(--text-main)}
 .heart-icon{font-size:2rem;color:var(--border);margin-top:-30px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.2))}
-
-/* 2. 右侧信息小卡片 */
 .info-cards{display:flex;flex-direction:column;gap:1.5rem}
 .card-small{background:var(--bg-card);border-radius:1.5rem;padding:1.5rem;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;flex:1;cursor:pointer;transition:background 0.2s}
 .card-small:hover{background:var(--bg-card-hover)}
 .card-small h3{font-size:0.9rem;color:var(--text-sub);margin-bottom:0.5rem;position:relative;z-index:2}
 .card-small p{font-size:1.3rem;font-weight:600;color:var(--text-main);position:relative;z-index:2}
 .card-small .bg-icon{position:absolute;right:-10px;bottom:-15px;font-size:5rem;font-weight:800;color:var(--border);opacity:0.3;z-index:1}
-
-/* 3. 中间横幅 */
 .banner{background:var(--bg-card);border-radius:1.5rem;padding:1.2rem 2rem;display:flex;align-items:center;justify-content:space-between}
 .banner-left{display:flex;align-items:center;gap:1rem}
 .banner-dot{width:40px;height:40px;border-radius:50%;background:var(--text-main)}
 .banner p{font-size:0.95rem;color:var(--text-sub);font-weight:500}
 .btn-punch{background:var(--text-main);color:var(--text-dark);border:none;padding:0.8rem 2rem;border-radius:2rem;font-weight:700;font-size:0.95rem;cursor:pointer;transition:transform 0.1s}
 .btn-punch:active{transform:scale(0.95)}
-
-/* 4. 功能矩阵 */
 .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:1rem}
 @media(max-width:768px){.feature-grid{grid-template-columns:repeat(4,1fr);gap:0.8rem}}
 .feature-item{background:var(--bg-card);border-radius:1.2rem;padding:1.5rem 1rem;display:flex;flex-direction:column;align-items:center;gap:0.8rem;cursor:pointer;position:relative;transition:transform 0.2s}
@@ -80,8 +65,6 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
 .feature-icon{font-size:2rem;color:var(--text-main)}
 .feature-name{font-size:0.85rem;font-weight:600;color:var(--text-sub)}
 .badge{position:absolute;top:10px;right:10px;background:var(--text-sub);color:var(--bg-main);font-size:0.65rem;padding:0.1rem 0.4rem;border-radius:10px;font-weight:700}
-
-/* 底部 Dock 栏 */
 .dock-bar{position:absolute;bottom:1.5rem;left:1.5rem;right:1.5rem;height:70px;background:var(--nav-bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:2rem;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;box-shadow:0 10px 30px rgba(0,0,0,0.5);z-index:100;border:1px solid rgba(255,255,255,0.05)}
 .dock-nav{display:flex;gap:2rem}
 .dock-item{background:none;border:none;font-size:1.5rem;color:var(--text-sub);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0.2rem;transition:color 0.2s}
@@ -89,11 +72,10 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
 .dock-item span{font-size:0.7rem;font-weight:600}
 .dock-theme{background:none;border:none;font-size:1.5rem;color:var(--text-sub);cursor:pointer}
 
-/* ================== 字卡库样式 ================== */
+/* 字卡与信件库样式 */
 .zika-tabs{display:flex;gap:1rem;background:var(--bg-card);padding:0.5rem;border-radius:1.5rem;margin-bottom:1rem}
 .zika-tab{flex:1;text-align:center;padding:0.8rem;border-radius:1rem;font-size:0.95rem;font-weight:600;color:var(--text-sub);cursor:pointer;transition:all 0.2s}
 .zika-tab.active{background:var(--text-main);color:var(--text-dark)}
-.search-bar{background:var(--bg-card);padding:1rem 1.5rem;border-radius:1.5rem;margin-bottom:1rem;display:flex;align-items:center;gap:1rem;color:var(--text-sub)}
 .zika-list{display:flex;flex-direction:column;gap:1rem}
 .zika-group{background:var(--bg-card);border-radius:1.5rem;padding:1.5rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:background 0.2s}
 .zika-group:hover{background:var(--bg-card-hover)}
@@ -103,30 +85,42 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
 .zika-group-info p{font-size:0.75rem;color:var(--text-sub)}
 .zika-group-count{font-size:1rem;color:var(--text-sub)}
 
-/* ================== 设置页样式 ================== */
-.settings-tabs{display:flex;gap:2rem;border-bottom:1px solid var(--border);padding-bottom:1rem;margin-bottom:1rem;overflow-x:auto}
-.settings-tab{background:none;border:none;color:var(--text-sub);font-size:1rem;font-weight:600;cursor:pointer;padding:0.5rem 0;position:relative;white-space:nowrap}
-.settings-tab.active{color:var(--text-main)}
-.settings-tab.active::after{content:'';position:absolute;bottom:-1rem;left:0;right:0;height:2px;background:var(--text-main);border-radius:2px}
-.settings-group{background:var(--bg-card);border-radius:1.5rem;padding:1.5rem;display:flex;flex-direction:column;gap:1.5rem;margin-bottom:1rem}
+/* 信件详情页 */
+.letter-detail { background: var(--bg-card); border-radius: 1.5rem; padding: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.letter-detail .sender-info { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.letter-detail .sender-info .av { width: 50px; height: 50px; border-radius: 50%; background: var(--border); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.letter-detail .sender-info .av img { width: 100%; height: 100%; object-fit: cover; }
+.letter-detail .content { font-size: 1rem; line-height: 1.6; color: var(--text-main); font-style: italic; }
+
+/* 设置与按钮 */
+.fab { position: fixed; bottom: 100px; right: 2rem; width: 60px; height: 60px; border-radius: 50%; background: var(--text-main); color: var(--text-dark); font-size: 2rem; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.5); cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 90; transition: transform 0.2s; }
+.fab:active { transform: scale(0.9); }
+.settings-group{background:var(--bg-card);border-radius:1.5rem;padding:1.5rem;display:flex;flex-direction:column;gap:1rem;margin-bottom:1rem}
+.settings-title{font-size:1.05rem;font-weight:700;margin-bottom:0.5rem}
 .settings-item{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:1rem}
 .settings-item:last-child{border-bottom:none;padding-bottom:0}
 .settings-left h4{font-size:1rem;font-weight:600;margin-bottom:0.2rem}
 .settings-left p{font-size:0.75rem;color:var(--text-sub)}
-.settings-item .arrow{color:var(--text-sub);font-size:1.2rem}
 .switch{width:50px;height:28px;background:var(--border);border-radius:20px;position:relative;cursor:pointer;transition:background 0.3s;flex-shrink:0;}
 .switch::after{content:'';position:absolute;top:2px;left:2px;width:24px;height:24px;background:#fff;border-radius:50%;transition:left 0.3s}
 .switch.on{background:#34c759}
 .switch.on::after{left:24px}
+.input-text { flex:1; background:var(--input-bg); border:1px solid var(--border); color:var(--text-main); border-radius:0.8rem; padding:0.6rem 0.8rem; font-size:0.95rem; outline:none; }
+.btn-sm { background:var(--border); color:var(--text-main); border:none; padding:0.6rem 1rem; border-radius:0.8rem; font-size:0.9rem; font-weight:600; cursor:pointer; white-space:nowrap; }
+.btn-sm.primary { background:var(--text-main); color:var(--text-dark); }
+.btn-sm.danger { background:var(--accent); color:#fff; }
+.role-item { display:flex; align-items:center; gap:1rem; padding:0.8rem; background:var(--bg-main); border-radius:1rem; border:1px solid var(--border); }
+.role-av { width:50px; height:50px; border-radius:50%; background:var(--border); display:flex; align-items:center; justify-content:center; overflow:hidden; font-size:1.2rem; cursor:pointer; flex-shrink:0; }
+.role-av img { width:100%; height:100%; object-fit:cover; }
+.role-info { flex:1; display:flex; gap:0.5rem; align-items:center; }
 
-/* 新增：主动消息配置区 */
 .config-box { background: var(--bg-main); border-radius: 1rem; padding: 1rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 1rem; }
 .config-row { display: flex; align-items: center; justify-content: space-between; }
 .config-row label { font-size: 0.9rem; color: var(--text-sub); }
 .config-row input[type="number"] { width: 60px; text-align: center; background: var(--input-bg); border: 1px solid var(--border); color: var(--text-main); border-radius: 0.5rem; padding: 0.4rem; font-size: 0.9rem; outline: none; }
 .config-row input[type="range"] { flex: 1; margin: 0 1rem; accent-color: var(--text-main); }
 
-/* ================== 聊天页样式 ================== */
+/* 聊天页样式 */
 .chat-header{display:flex;align-items:center;padding-bottom:1rem;border-bottom:1px solid var(--border);margin-bottom:1rem;gap:1rem}
 .chat-header .back{background:none;border:none;color:var(--text-main);font-size:1.5rem;cursor:pointer}
 .chat-header .title{font-size:1.2rem;font-weight:700;display:flex;align-items:center;gap:0.8rem}
@@ -159,21 +153,18 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
 .floating-call .time{font-size:0.75rem;color:var(--text-sub)}
 .floating-call .end{background:var(--accent);color:#fff;width:36px;height:36px;border-radius:50%;border:none;font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
 
-/* 弹窗 (查岗/通话邀请) */
+/* 弹窗 */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:1000}
 .modal.show{display:flex}
-.modal-box{background:var(--bg-card);border-radius:2rem;padding:2rem;width:90%;max-width:360px;text-align:center;animation:popIn 0.3s}
+.modal-box{background:var(--bg-card);border-radius:2rem;padding:2rem;width:90%;max-width:360px;animation:popIn 0.3s;display:flex;flex-direction:column;}
 @keyframes popIn{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-box h3{font-size:1.2rem;margin-bottom:1rem;text-align:center;}
 .modal-box .av{width:80px;height:80px;border-radius:50%;background:var(--border);margin:0 auto 1rem;overflow:hidden}
 .modal-box .av img{width:100%;height:100%;object-fit:cover}
-.modal-box h3{font-size:1.2rem;margin-bottom:0.5rem}
-.modal-box p{font-size:0.9rem;color:var(--text-sub);margin-bottom:1.5rem}
-.modal-btns{display:flex;flex-direction:column;gap:0.8rem}
-.modal-btns button{padding:0.8rem;border-radius:1rem;border:none;font-size:1rem;font-weight:700;cursor:pointer}
-.btn-accept{background:var(--accent);color:#fff}
+.modal-btns{display:flex;gap:1rem;margin-top:1.5rem;}
+.modal-btns button{flex:1;padding:0.8rem;border-radius:1rem;border:none;font-size:1rem;font-weight:700;cursor:pointer}
+.btn-accept{background:var(--text-main);color:var(--text-dark)}
 .btn-decline{background:var(--border);color:var(--text-main)}
-
-/* 滚动条隐藏 */
 ::-webkit-scrollbar{width:0}
 </style>
 </head>
@@ -193,11 +184,10 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
   <!-- ================= 视图1：主页 ================= -->
   <div class="view active" id="view-home">
     <div class="home-grid-top">
-      <!-- 头像卡片 -->
       <div class="card-main" id="homeCardMain">
         <div class="avatar-box" onclick="showView('chat')">
           <div class="av" id="homeOtherAv">?</div>
-          <div class="name" id="homeOtherName">夏以昼</div>
+          <div class="name" id="homeOtherName">未命名</div>
         </div>
         <div class="heart-icon">🤍</div>
         <div class="avatar-box">
@@ -206,11 +196,10 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
         </div>
       </div>
 
-      <!-- 右侧卡片 -->
       <div class="info-cards">
         <div class="card-small" onclick="showView('chat')">
           <h3>今日情话</h3>
-          <p id="homeQuote">你是我想留下的人</p>
+          <p id="homeQuote">暂无字卡</p>
           <div class="bg-icon">“</div>
         </div>
         <div class="card-small">
@@ -221,7 +210,6 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
       </div>
     </div>
 
-    <!-- 横幅 -->
     <div class="banner">
       <div class="banner-left">
         <div class="banner-dot"></div>
@@ -230,35 +218,19 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
       <button class="btn-punch" onclick="toast('打卡成功')">打卡</button>
     </div>
 
-    <!-- 功能矩阵 -->
     <div class="feature-grid">
-      <div class="feature-item" onclick="showView('chat')">
-        <div class="feature-icon">💬</div><div class="feature-name">聊天</div>
-        <div class="badge" id="badgeChat">5</div>
-      </div>
-      <div class="feature-item" onclick="toast('群聊功能开发中')">
-        <div class="feature-icon">👥</div><div class="feature-name">群聊</div>
-      </div>
-      <div class="feature-item" onclick="showView('home')">
-        <div class="feature-icon">🏠</div><div class="feature-name">主页</div>
-      </div>
-      <div class="feature-item" onclick="toast('信箱功能开发中')">
+      <div class="feature-item" onclick="showView('chat')"><div class="feature-icon">💬</div><div class="feature-name">聊天</div></div>
+      <div class="feature-item" onclick="toast('群聊功能开发中')"><div class="feature-icon">👥</div><div class="feature-name">群聊</div></div>
+      <div class="feature-item" onclick="showView('home')"><div class="feature-icon">🏠</div><div class="feature-name">主页</div></div>
+      <!-- 信封入口 -->
+      <div class="feature-item" onclick="showView('letters')">
         <div class="feature-icon">✉️</div><div class="feature-name">信箱</div>
-        <div class="badge" style="background:var(--accent);color:#fff;">47</div>
+        <div class="badge" id="badgeLetters" style="background:var(--accent);color:#fff;display:none;">0</div>
       </div>
-      <div class="feature-item" onclick="toast('朋友圈功能开发中')">
-        <div class="feature-icon">💬</div><div class="feature-name">朋友圈</div>
-        <div class="badge" style="background:var(--accent);color:#fff;">93</div>
-      </div>
-      <div class="feature-item" onclick="showView('zika')">
-        <div class="feature-icon">📅</div><div class="feature-name">字卡库</div>
-      </div>
-      <div class="feature-item" onclick="toast('纪念功能开发中')">
-        <div class="feature-icon">🤍</div><div class="feature-name">纪念</div>
-      </div>
-      <div class="feature-item" onclick="showView('settings')">
-        <div class="feature-icon">⚙️</div><div class="feature-name">设置</div>
-      </div>
+      <div class="feature-item" onclick="toast('朋友圈功能开发中')"><div class="feature-icon">💬</div><div class="feature-name">朋友圈</div></div>
+      <div class="feature-item" onclick="showView('zika')"><div class="feature-icon">📅</div><div class="feature-name">字卡库</div></div>
+      <div class="feature-item" onclick="toast('纪念功能开发中')"><div class="feature-icon">🤍</div><div class="feature-name">纪念</div></div>
+      <div class="feature-item" onclick="showView('settings')"><div class="feature-icon">⚙️</div><div class="feature-name">设置</div></div>
     </div>
   </div>
 
@@ -268,7 +240,7 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
       <button class="back" onclick="showView('home')">❮</button>
       <div class="title">
         <div class="av" id="chatAv">?</div>
-        <span id="chatName">夏以昼</span>
+        <span id="chatName">未命名</span>
       </div>
     </div>
     <div class="chat-messages" id="chatMessages"></div>
@@ -284,98 +256,77 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
   <!-- ================= 视图3：字卡库 ================= -->
   <div class="view" id="view-zika">
     <div class="zika-tabs">
-      <div class="zika-tab active">可自定义字卡 <span style="font-size:0.75rem;background:var(--border);padding:0.1rem 0.4rem;border-radius:10px;margin-left:0.5rem;" id="zikaCount">1188</span></div>
-      <div class="zika-tab">系统预设字卡 <span style="font-size:0.75rem;background:var(--border);padding:0.1rem 0.4rem;border-radius:10px;margin-left:0.5rem;">22262</span></div>
+      <div class="zika-tab active">可自定义字卡 <span style="font-size:0.75rem;background:var(--border);padding:0.1rem 0.4rem;border-radius:10px;margin-left:0.5rem;" id="zikaCount">0</span></div>
     </div>
-    
-    <div class="search-bar">
-      <span>🔍</span> <span>搜索字卡内容...</span>
-    </div>
-
     <div class="zika-list">
-      <div class="zika-group" onclick="toast('公用字卡: 包含您添加的所有通用回复')">
+      <div class="zika-group" onclick="openAddZikaModal()">
         <div class="zika-group-left">
           <div class="zika-group-icon">🌐</div>
           <div class="zika-group-info">
             <h4>公用字卡</h4>
-            <p>以后每个桌面的联系人都能使用</p>
+            <p>点击加号添加，所有角色都能使用</p>
           </div>
         </div>
-        <div class="zika-group-count" id="zikaCountPub">1167</div>
+        <div class="zika-group-count" id="zikaCountPub">0</div>
       </div>
-      
-      <div class="zika-group" onclick="toast('专属字卡: 仅当前绑定的联系人可用')">
+      <div class="zika-group" onclick="openAddZikaModal()">
         <div class="zika-group-left">
           <div class="zika-group-icon">📱</div>
           <div class="zika-group-info">
-            <h4>专属字卡</h4>
-            <p>只有当前桌面绑定的联系人才能使用</p>
+            <h4>专属字卡 (<span id="zikaTargetName">当前角色</span>)</h4>
+            <p>点击加号添加，仅当前角色可用</p>
           </div>
         </div>
-        <div class="zika-group-count">21</div>
+        <div class="zika-group-count" id="zikaCountExcl">0</div>
       </div>
     </div>
   </div>
+  <button class="fab" onclick="openAddZikaModal()">+</button>
 
-  <!-- ================= 视图4：设置 ================= -->
+  <!-- ================= 视图4：信箱 ================= -->
+  <div class="view" id="view-letters">
+    <div id="letterListContainer" class="zika-list">
+      <!-- 角色信箱列表渲染在这里 -->
+    </div>
+    
+    <div id="letterDetailContainer" style="display:none; flex-direction:column; gap:1rem;">
+      <button class="btn-sm" style="align-self:flex-start; margin-bottom:1rem;" onclick="backToLetterList()">❮ 返回信箱</button>
+      <div id="letterDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- ================= 视图5：设置 ================= -->
   <div class="view" id="view-settings">
-    <div class="settings-tabs">
-      <button class="settings-tab active">通用</button>
-      <button class="settings-tab">聊天</button>
-    </div>
-
-    <!-- 新增：主动消息控制面板 -->
     <div class="settings-group">
-      <div class="settings-item" style="border-bottom:none;padding-bottom:0;">
-        <div class="settings-left">
-          <h4>💌 主动发消息设置</h4>
-          <p>设置 TA 会不会主动找你，以及发消息的频率</p>
-        </div>
-        <div class="switch on" id="activeSwitch" onclick="toggleActive()"></div>
+      <div class="settings-title">我的资料</div>
+      <div class="settings-item">
+        <div class="settings-left"><h4>我的昵称</h4></div>
+        <input type="text" class="input-text" id="myNameInput" placeholder="输入昵称..." oninput="updateMyName(this.value)">
       </div>
-      
-      <div class="config-box" id="activeConfigBox">
-        <div class="config-row" style="margin-bottom:0.5rem;">
-          <label style="font-weight:600;color:var(--text-main);">当前配置角色：</label>
-          <select id="activeRoleSelect" onchange="renderActiveConfig()" style="background:var(--bg-card);color:var(--text-main);border:none;font-size:1rem;font-weight:600;outline:none;">
-            <!-- JS注入 -->
-          </select>
-        </div>
-        
-        <div class="config-row">
-          <label>发送频率</label>
-          <input type="range" id="freqRange" min="1" max="60" step="1" oninput="updateActiveConfig()">
-          <span id="freqVal" style="font-size:0.9rem;width:40px;text-align:right;">5分钟</span>
-        </div>
-        
-        <div class="config-row">
-          <label>每次最少发</label>
-          <input type="number" id="minCards" min="1" max="5" onchange="updateActiveConfig()">
-          <span style="font-size:0.9rem;color:var(--text-sub);">条</span>
-        </div>
-        
-        <div class="config-row">
-          <label>每次最多发</label>
-          <input type="number" id="maxCards" min="1" max="10" onchange="updateActiveConfig()">
-          <span style="font-size:0.9rem;color:var(--text-sub);">条</span>
-        </div>
+      <div class="settings-item" style="border:none;padding-bottom:0;">
+        <div class="settings-left"><h4>我的头像</h4></div>
+        <button class="btn-sm" onclick="document.getElementById('myAvatarInput').click()">上传</button>
+        <input type="file" id="myAvatarInput" accept="image/*" style="display:none;" onchange="updateMyAvatar(event)">
       </div>
     </div>
 
-    <div class="settings-group" style="padding:1rem 1.5rem;">
-      <div class="settings-item">
-        <div class="settings-left">
-          <h4>联系人 / 桌面</h4>
-        </div>
-        <div class="arrow" style="display:flex;align-items:center;gap:0.5rem;font-size:0.9rem;">
-          <span id="settingsCurrentName">夏以昼</span> ›
-        </div>
+    <div class="settings-group">
+      <div class="settings-title" style="display:flex;justify-content:space-between;">
+        <span>角色管理</span>
+        <button class="btn-sm primary" onclick="addNewRole()">+ 新增角色</button>
       </div>
-      <div class="settings-item" onclick="toast('数据已导出')">
+      <div id="roleListContainer" style="display:flex;flex-direction:column;gap:0.8rem;"></div>
+    </div>
+
+    <!-- 测试写信功能 -->
+    <div class="settings-group">
+      <div class="settings-title">测试收信</div>
+      <div class="settings-item" style="border:none;padding:0;">
         <div class="settings-left">
-          <h4>导出数据备份</h4>
+          <h4>模拟收信</h4>
+          <p>让所有开启了主动消息的角色立刻写一封信给你</p>
         </div>
-        <div class="arrow">›</div>
+        <button class="btn-sm primary" onclick="simulateLetters()">立刻发信</button>
       </div>
     </div>
   </div>
@@ -384,28 +335,28 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
   <div class="dock-bar">
     <div class="dock-nav">
       <button class="dock-item" onclick="showView('chat')">📱<span>聊天</span></button>
+      <button class="dock-item" onclick="showView('letters')">✉️<span>信箱</span></button>
       <button class="dock-item" onclick="showView('zika')">📄<span>字卡库</span></button>
     </div>
     <button class="dock-theme" onclick="toggleTheme()">☀️</button>
   </div>
 </div>
 
-<!-- 悬浮通话窗 -->
+<!-- 悬浮通话窗与弹窗均与上一版相同 -->
 <div class="floating-call" id="floatingCall">
   <div class="av" id="fcAv">?</div>
   <div class="info">
-    <div class="name" id="fcName">秦彻</div>
-    <div class="time" id="fcTime">265:14</div>
+    <div class="name" id="fcName">角色</div>
+    <div class="time" id="fcTime">00:00</div>
   </div>
   <button class="end" onclick="endCall()">✕</button>
 </div>
 
-<!-- 弹窗 -->
 <div class="modal" id="modalBox">
   <div class="modal-box">
     <div class="av" id="modalAv">?</div>
     <h3 id="modalTitle">对方</h3>
-    <p id="modalDesc">想找你聊聊天...</p>
+    <p id="modalDesc" style="text-align:center;color:var(--text-sub);">想找你聊聊天...</p>
     <div class="modal-btns">
       <button class="btn-accept" id="modalAccept">接听/聊天</button>
       <button class="btn-decline" onclick="closeModal()">拒绝/待会</button>
@@ -413,135 +364,202 @@ body{background:var(--bg-main);color:var(--text-main);height:100vh;display:flex;
   </div>
 </div>
 
+<div class="modal" id="addZikaModal">
+  <div class="modal-box">
+    <h3>添加字卡</h3>
+    <div style="margin-bottom:1rem;">
+      <select id="zikaTargetSelect" style="width:100%; padding:0.8rem; background:var(--bg-main); border:1px solid var(--border); color:var(--text-main); border-radius:0.8rem; font-size:1rem; outline:none;">
+         <option value="common">公用字卡 (所有角色可用)</option>
+      </select>
+    </div>
+    <textarea id="addZikaInput" placeholder="每行一个字卡内容..." style="width:100%; height:150px; background:var(--bg-main); border:1px solid var(--border); color:var(--text-main); border-radius:0.8rem; padding:0.8rem; font-size:0.95rem; resize:none; outline:none;"></textarea>
+    <div class="modal-btns">
+      <button class="btn-decline" onclick="closeAddZikaModal()">取消</button>
+      <button class="btn-accept" onclick="saveZika()">保存</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-// ================= 数据与初始化 =================
 let state = {
   theme: 'dark',
   myName: '我',
-  currentChatId: 'c1',
-  cards: [
-    { 
-      id: 'c1', name: '夏以昼', avatar: null, 
-      zikas: ['我爱你', '今天天气真好', '想见你'], 
-      messages: [], 
-      active: { enabled: true, freq: 1, min: 1, max: 2, lastTime: Date.now() } 
-    },
-    { 
-      id: 'c2', name: '秦彻', avatar: null, 
-      zikas: ['过来', '在干嘛'], 
-      messages: [], 
-      active: { enabled: true, freq: 2, min: 1, max: 3, lastTime: Date.now() } 
-    }
-  ],
-  commonZikas: ['我爱你', '想你了', '晚安', '抱抱', '哈哈', '好呀', '在干嘛呢']
+  myAvatar: null,
+  currentChatId: null,
+  cards: [],
+  commonZikas: []
 };
 
-// 本地存储加载
-const STORAGE_KEY = 'mochi_dashboard_v2';
+function initDefault() {
+  let id = Date.now().toString();
+  state.cards.push({ 
+    id: id, name: '新角色', avatar: null, 
+    zikas: [], messages: [], letters: [],
+    active: { enabled: true, freq: 5, min: 1, max: 2, lastTime: Date.now() } 
+  });
+  state.currentChatId = id;
+}
+
+const STORAGE_KEY = 'mochi_dashboard_v5';
 function loadData(){
   let d = localStorage.getItem(STORAGE_KEY);
   if(d){ 
     try{ 
       let p = JSON.parse(d); 
-      if(p.cards) {
+      if(p.cards && p.cards.length > 0) {
         state = p; 
-        // 兼容老数据补全配置
         state.cards.forEach(c => {
           if(!c.active) c.active = { enabled: true, freq: 5, min: 1, max: 2, lastTime: Date.now() };
+          if(!c.letters) c.letters = []; // 兼容旧数据
         });
-      } 
-    }catch(e){} 
-  }
+      } else { initDefault(); }
+    }catch(e){ initDefault(); } 
+  } else { initDefault(); }
 }
 function saveData(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
-// 时钟
 setInterval(() => {
   let d = new Date();
-  document.getElementById('topTime').textContent = 
-    String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+  document.getElementById('topTime').textContent = String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
 }, 1000);
 
-// 切换视图
 function showView(viewId) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.getElementById('view-' + viewId).classList.add('active');
   
   document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
   if(viewId === 'chat') document.querySelectorAll('.dock-item')[0].classList.add('active');
-  if(viewId === 'zika') document.querySelectorAll('.dock-item')[1].classList.add('active');
+  if(viewId === 'letters') document.querySelectorAll('.dock-item')[1].classList.add('active');
+  if(viewId === 'zika') document.querySelectorAll('.dock-item')[2].classList.add('active');
+
+  document.querySelector('.fab').style.display = viewId === 'zika' ? 'flex' : 'none';
 
   if(viewId === 'home') updateHome();
   if(viewId === 'chat') renderChat();
   if(viewId === 'settings') renderSettings();
+  if(viewId === 'zika') updateZikaCounts();
+  if(viewId === 'letters') { backToLetterList(); renderLetterList(); }
 }
 
-// ================= 主动消息设置逻辑 =================
-function renderSettings() {
-  let sel = document.getElementById('activeRoleSelect');
-  sel.innerHTML = state.cards.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
-  sel.value = state.currentChatId;
-  renderActiveConfig();
+// ================= 信箱逻辑 =================
+function getTotalUnreadLetters() {
+  return state.cards.reduce((total, c) => total + (c.letters ? c.letters.filter(l => !l.isRead).length : 0), 0);
 }
 
-function renderActiveConfig() {
-  let roleId = document.getElementById('activeRoleSelect').value;
-  let chat = state.cards.find(c => c.id === roleId);
-  if(!chat.active) chat.active = { enabled: true, freq: 5, min: 1, max: 2 };
+function renderLetterList() {
+  document.getElementById('letterListContainer').style.display = 'flex';
+  document.getElementById('letterDetailContainer').style.display = 'none';
+  
+  let box = document.getElementById('letterListContainer');
+  if(state.cards.length === 0) {
+    box.innerHTML = '<div style="text-align:center;color:var(--text-sub);">暂无角色</div>';
+    return;
+  }
 
-  // 更新开关状态
-  let sw = document.getElementById('activeSwitch');
-  if(chat.active.enabled) sw.classList.add('on'); else sw.classList.remove('on');
-  document.getElementById('activeConfigBox').style.opacity = chat.active.enabled ? '1' : '0.5';
-  document.getElementById('activeConfigBox').style.pointerEvents = chat.active.enabled ? 'auto' : 'none';
-
-  // 更新滑块和数字
-  document.getElementById('freqRange').value = chat.active.freq;
-  document.getElementById('freqVal').textContent = chat.active.freq + '分钟';
-  document.getElementById('minCards').value = chat.active.min;
-  document.getElementById('maxCards').value = chat.active.max;
+  box.innerHTML = state.cards.map(c => {
+    let unread = c.letters ? c.letters.filter(l => !l.isRead).length : 0;
+    let av = c.avatar ? `<img src="${c.avatar}">` : c.name.charAt(0);
+    return `
+      <div class="zika-group" onclick="openLetterDetail('${c.id}')">
+        <div class="zika-group-left">
+          <div class="zika-group-icon" style="background:none;">${av}</div>
+          <div class="zika-group-info">
+            <h4>${c.name}</h4>
+            <p>共 ${c.letters ? c.letters.length : 0} 封信</p>
+          </div>
+        </div>
+        ${unread > 0 ? `<div class="badge" style="position:static; background:var(--accent); color:#fff; padding:0.2rem 0.6rem;">${unread} 未读</div>` : ''}
+      </div>
+    `;
+  }).join('');
 }
 
-function toggleActive() {
-  let roleId = document.getElementById('activeRoleSelect').value;
-  let chat = state.cards.find(c => c.id === roleId);
-  chat.active.enabled = !chat.active.enabled;
+function openLetterDetail(cardId) {
+  let card = state.cards.find(c => c.id === cardId);
+  if(!card) return;
+  
+  document.getElementById('letterListContainer').style.display = 'none';
+  document.getElementById('letterDetailContainer').style.display = 'flex';
+  
+  let box = document.getElementById('letterDetailContent');
+  if(!card.letters || card.letters.length === 0) {
+    box.innerHTML = `<div style="text-align:center;color:var(--text-sub);margin-top:2rem;">TA 还没有给你写信哦~</div>`;
+  } else {
+    // 将所有信标为已读
+    let hasUnread = false;
+    card.letters.forEach(l => { if(!l.isRead) { l.isRead = true; hasUnread = true; } });
+    if(hasUnread) { saveData(); updateHome(); }
+
+    box.innerHTML = card.letters.slice().reverse().map(l => `
+      <div class="letter-detail" style="margin-bottom:1rem;">
+        <div class="sender-info">
+          <div class="av">${card.avatar ? `<img src="${card.avatar}">` : card.name.charAt(0)}</div>
+          <div>
+            <div style="font-weight:700;">${card.name}</div>
+            <div style="font-size:0.75rem;color:var(--text-sub);">${new Date(l.time).toLocaleString()}</div>
+          </div>
+        </div>
+        <div class="content">${l.content}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function backToLetterList() {
+  document.getElementById('letterListContainer').style.display = 'flex';
+  document.getElementById('letterDetailContainer').style.display = 'none';
+  renderLetterList();
+}
+
+const letterTemplates = [
+  '今天突然有点想你，所以写封信给你。你最近过得好吗？',
+  '展信佳。不知道你有没有按时吃饭，记得要好好照顾自己。',
+  '昨天晚上梦到你了，梦里我们一起去看了海。',
+  '其实有很多话想对你说，但见到你又不知道从何说起，就写在信里啦。',
+  '今天天气很好，想和你分享这份好心情。',
+  '突然觉得，能认识你真好。'
+];
+
+function generateLetter(card) {
+  if(!card.letters) card.letters = [];
+  let text = letterTemplates[Math.floor(Math.random() * letterTemplates.length)];
+  // 如果有字卡，随机拼一句进去
+  let pool = [...state.commonZikas, ...(card.zikas || [])];
+  if(pool.length && Math.random() > 0.5) {
+    text += `<br><br>“${pool[Math.floor(Math.random()*pool.length)]}”`;
+  }
+  
+  card.letters.push({ 
+    id: Date.now() + Math.random().toString(), 
+    content: text, 
+    isRead: false, 
+    time: Date.now() 
+  });
+}
+
+function simulateLetters() {
+  state.cards.forEach(c => {
+    if(c.active && c.active.enabled) generateLetter(c);
+  });
   saveData();
-  renderActiveConfig();
+  updateHome();
+  if(document.getElementById('view-letters').classList.contains('active')) {
+    renderLetterList();
+  }
+  toast('已收到新信件！');
 }
 
-function updateActiveConfig() {
-  let roleId = document.getElementById('activeRoleSelect').value;
-  let chat = state.cards.find(c => c.id === roleId);
-  
-  let freq = parseInt(document.getElementById('freqRange').value);
-  let min = parseInt(document.getElementById('minCards').value) || 1;
-  let max = parseInt(document.getElementById('maxCards').value) || 1;
-  
-  if(min > max) { min = max; document.getElementById('minCards').value = min; }
-  
-  chat.active.freq = freq;
-  chat.active.min = min;
-  chat.active.max = max;
-  document.getElementById('freqVal').textContent = freq + '分钟';
-  
-  saveData();
-}
-
-// ================= 主动发消息核心定时器 =================
+// ================= 主动消息 & 信件定时器 =================
 setInterval(() => {
   let now = Date.now();
-  let needRenderHome = false;
-  let needRenderChat = false;
-
   state.cards.forEach(chat => {
     if(!chat.active || !chat.active.enabled) return;
     
-    let intervalMs = chat.active.freq * 60 * 1000; // 分钟转毫秒
+    // 1. 检查是否发主动消息
+    let intervalMs = chat.active.freq * 60 * 1000;
     if(now - chat.active.lastTime >= intervalMs) {
-      // 到时间了，主动发消息！
       chat.active.lastTime = now;
       let count = Math.floor(Math.random() * (chat.active.max - chat.active.min + 1)) + chat.active.min;
       
@@ -551,51 +569,60 @@ setInterval(() => {
           let txt = pool.length ? pool[Math.floor(Math.random()*pool.length)] : '在干嘛呢';
           chat.messages.push({ sender: 'other', text: txt, isZika: true, time: Date.now() });
           saveData();
-          
-          // 如果在当前聊天窗口，刷新消息
-          if(state.currentChatId === chat.id && document.getElementById('view-chat').classList.contains('active')) {
-            renderChat();
-          }
-          // 如果不在，更新首页提示
+          if(state.currentChatId === chat.id && document.getElementById('view-chat').classList.contains('active')) renderChat();
           updateHome();
-        }, i * 1500); // 每条间隔1.5秒发过来，更真实
+        }, i * 1500);
+      }
+    }
+    
+    // 2. 每天（或极低概率）随机写一封信
+    // 为了效果，设定每 10 分钟有 20% 概率写一封信
+    if(!chat.lastLetterCheck) chat.lastLetterCheck = now;
+    if(now - chat.lastLetterCheck > 10 * 60 * 1000) {
+      chat.lastLetterCheck = now;
+      if(Math.random() < 0.2) {
+        generateLetter(chat);
+        saveData();
+        updateHome();
+        if(document.getElementById('view-letters').classList.contains('active')) renderLetterList();
       }
     }
   });
-}, 5000); // 每 5 秒检查一次是否到了发消息的时间
+}, 10000); // 加快检查频率到10秒
 
-
-// ================= 主页数据渲染 =================
+// ================= 原有逻辑 =================
 function updateHome() {
   let chat = state.cards.find(c => c.id === state.currentChatId) || state.cards[0];
+  if(!chat) return;
   document.getElementById('homeOtherAv').innerHTML = chat.avatar ? `<img src="${chat.avatar}">` : chat.name.charAt(0);
   document.getElementById('homeOtherName').textContent = chat.name;
-  
   document.getElementById('homeMyAv').innerHTML = state.myAvatar ? `<img src="${state.myAvatar}">` : state.myName.charAt(0);
   document.getElementById('homeMyName').textContent = state.myName;
 
   let pool = [...state.commonZikas, ...(chat.zikas || [])];
-  if(pool.length) {
-    document.getElementById('homeQuote').textContent = pool[Math.floor(Math.random()*pool.length)];
-  }
+  document.getElementById('homeQuote').textContent = pool.length ? pool[Math.floor(Math.random()*pool.length)] : '暂无字卡';
   
-  document.getElementById('settingsCurrentName').textContent = chat.name;
+  // 更新信件角标
+  let unread = getTotalUnreadLetters();
+  let badge = document.getElementById('badgeLetters');
+  if(unread > 0) {
+    badge.style.display = 'block';
+    badge.textContent = unread > 99 ? '99+' : unread;
+  } else {
+    badge.style.display = 'none';
+  }
 }
 
-// ================= 聊天数据渲染 =================
 function renderChat() {
   let chat = state.cards.find(c => c.id === state.currentChatId);
   if(!chat) return;
-
   document.getElementById('chatName').textContent = chat.name;
   document.getElementById('chatAv').innerHTML = chat.avatar ? `<img src="${chat.avatar}">` : chat.name.charAt(0);
-
   let box = document.getElementById('chatMessages');
   if(!chat.messages.length) {
-    box.innerHTML = `<div style="text-align:center;color:var(--text-sub);margin-top:2rem;">还没有消息，发个消息吧</div>`;
+    box.innerHTML = `<div style="text-align:center;color:var(--text-sub);margin-top:2rem;">发个消息吧</div>`;
     return;
   }
-
   box.innerHTML = chat.messages.map(m => {
     let isSelf = m.sender === 'self';
     let av = isSelf ? (state.myAvatar ? `<img src="${state.myAvatar}">` : state.myName.charAt(0)) 
@@ -613,84 +640,137 @@ function renderChat() {
   box.scrollTop = box.scrollHeight;
 }
 
-// 发送消息
 function sendMsg() {
   let txt = document.getElementById('msgInput').value.trim();
   if(!txt) return;
   let chat = state.cards.find(c => c.id === state.currentChatId);
   chat.messages.push({ sender: 'self', text: txt, time: Date.now() });
   document.getElementById('msgInput').value = '';
-  saveData();
-  renderChat();
+  saveData(); renderChat();
 
-  // 触发被动回复
   setTimeout(() => {
     let r = Math.random();
     if(r < 0.6) {
       let pool = [...state.commonZikas, ...(chat.zikas || [])];
-      let t = pool[Math.floor(Math.random()*pool.length)] || '嗯嗯';
+      let t = pool.length ? pool[Math.floor(Math.random()*pool.length)] : '嗯嗯';
       chat.messages.push({ sender: 'other', text: t, isZika: true, time: Date.now() });
     } else if (r < 0.8) {
       let arr = ['哈哈', '我也觉得', '好呀', '抱抱'];
       chat.messages.push({ sender: 'other', text: arr[Math.floor(Math.random()*arr.length)], time: Date.now() });
     } else {
-      triggerCall(chat);
-      return;
+      triggerCall(chat); return;
     }
-    saveData();
-    renderChat();
+    saveData(); renderChat();
   }, 1200);
 }
 
-// 动作互动
 function triggerAction() {
   let chat = state.cards.find(c => c.id === state.currentChatId);
   let acts = ['戳了戳你的脸', '摸了摸你的头', '给了你一个拥抱'];
-  let t = acts[Math.floor(Math.random()*acts.length)];
-  chat.messages.push({ sender: 'self', text: `[动作] ${t}`, time: Date.now() });
+  chat.messages.push({ sender: 'self', text: `[动作] ${acts[Math.floor(Math.random()*acts.length)]}`, time: Date.now() });
   saveData(); renderChat();
-  
   setTimeout(() => {
     chat.messages.push({ sender: 'other', text: '哎呀，别闹～', time: Date.now() });
     saveData(); renderChat();
   }, 1000);
 }
 
-// 弹窗与通话
 let fcTimer = null;
 function triggerCall(chat) {
   document.getElementById('modalAv').innerHTML = chat.avatar ? `<img src="${chat.avatar}">` : chat.name.charAt(0);
   document.getElementById('modalTitle').textContent = chat.name;
   document.getElementById('modalDesc').textContent = '邀请你进行语音通话...';
   document.getElementById('modalBox').classList.add('show');
-  
   document.getElementById('modalAccept').onclick = () => {
     closeModal();
     chat.messages.push({sender:'other', text:'[通话已接通]', time:Date.now()});
     saveData(); renderChat();
-    
     let fc = document.getElementById('floatingCall');
     document.getElementById('fcName').textContent = chat.name;
     document.getElementById('fcAv').innerHTML = chat.avatar ? `<img src="${chat.avatar}">` : chat.name.charAt(0);
     fc.classList.add('show');
-    
-    let s = 0;
-    clearInterval(fcTimer);
+    let s = 0; clearInterval(fcTimer);
     fcTimer = setInterval(() => {
-      s++;
-      document.getElementById('fcTime').textContent = String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+      s++; document.getElementById('fcTime').textContent = String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
     }, 1000);
   };
 }
-
 function closeModal() { document.getElementById('modalBox').classList.remove('show'); }
-function endCall() {
-  document.getElementById('floatingCall').classList.remove('show');
-  clearInterval(fcTimer);
-  toast('通话已结束');
+function endCall() { document.getElementById('floatingCall').classList.remove('show'); clearInterval(fcTimer); toast('通话已结束'); }
+
+// ================= 设置与字卡逻辑 =================
+function renderSettings() {
+  document.getElementById('myNameInput').value = state.myName;
+  let box = document.getElementById('roleListContainer');
+  box.innerHTML = state.cards.map(c => `
+    <div class="role-item">
+      <div class="role-av" onclick="document.getElementById('avInput-${c.id}').click()">${c.avatar ? `<img src="${c.avatar}">` : c.name.charAt(0)}</div>
+      <input type="file" id="avInput-${c.id}" accept="image/*" style="display:none;" onchange="updateRoleAvatar('${c.id}', event)">
+      <div class="role-info"><input type="text" class="input-text" value="${c.name}" onchange="updateRoleName('${c.id}', this.value)"></div>
+      <button class="btn-sm danger" onclick="deleteRole('${c.id}')">删除</button>
+    </div>
+  `).join('');
+}
+function updateMyName(v){ state.myName = v.trim() || '我'; saveData(); updateHome(); }
+function updateMyAvatar(e){
+  let f = e.target.files[0]; if(!f) return;
+  let r = new FileReader();
+  r.onload = ev => { state.myAvatar = ev.target.result; saveData(); toast('头像已更新'); };
+  r.readAsDataURL(f);
+}
+function addNewRole() {
+  let id = Date.now().toString();
+  state.cards.push({ id, name: '新角色', avatar: null, zikas: [], messages: [], letters: [], active: { enabled: true, freq: 5, min: 1, max: 2, lastTime: Date.now() } });
+  state.currentChatId = id; saveData(); renderSettings(); toast('已添加新角色');
+}
+function deleteRole(id) {
+  if(state.cards.length <= 1) return toast('至少保留一个角色');
+  state.cards = state.cards.filter(c => c.id !== id);
+  if(state.currentChatId === id) state.currentChatId = state.cards[0].id;
+  saveData(); renderSettings(); updateHome();
+}
+function updateRoleName(id, val) {
+  let c = state.cards.find(c => c.id === id);
+  if(c) { c.name = val.trim() || '未命名'; saveData(); renderSettings(); updateHome(); }
+}
+function updateRoleAvatar(id, e) {
+  let f = e.target.files[0]; if(!f) return;
+  let r = new FileReader();
+  r.onload = ev => {
+    let c = state.cards.find(c => c.id === id);
+    if(c) { c.avatar = ev.target.result; saveData(); renderSettings(); updateHome(); }
+  };
+  r.readAsDataURL(f);
 }
 
-// 工具函数
+function updateZikaCounts() {
+  let pubCount = state.commonZikas.length;
+  let currentChat = state.cards.find(c => c.id === state.currentChatId);
+  let currentExcl = currentChat && currentChat.zikas ? currentChat.zikas.length : 0;
+  document.getElementById('zikaCount').textContent = pubCount + currentExcl;
+  document.getElementById('zikaCountPub').textContent = pubCount;
+  document.getElementById('zikaCountExcl').textContent = currentExcl;
+  document.getElementById('zikaTargetName').textContent = currentChat ? currentChat.name : '当前角色';
+}
+function openAddZikaModal() {
+  let sel = document.getElementById('zikaTargetSelect');
+  sel.innerHTML = `<option value="common">公用字卡 (所有角色可用)</option>` + state.cards.map(c => `<option value="${c.id}">专属：${c.name}</option>`).join('');
+  sel.value = "common"; document.getElementById('addZikaInput').value = ''; document.getElementById('addZikaModal').classList.add('show');
+}
+function closeAddZikaModal() { document.getElementById('addZikaModal').classList.remove('show'); }
+function saveZika() {
+  let target = document.getElementById('zikaTargetSelect').value;
+  let text = document.getElementById('addZikaInput').value;
+  let lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 0);
+  if(lines.length === 0) return toast('请输入字卡内容');
+  if(target === 'common') { state.commonZikas.push(...lines); } 
+  else {
+    let chat = state.cards.find(c => c.id === target);
+    if(chat) { if(!chat.zikas) chat.zikas = []; chat.zikas.push(...lines); }
+  }
+  saveData(); closeAddZikaModal(); toast(`成功添加 ${lines.length} 条字卡`); updateZikaCounts(); updateHome();
+}
+
 function toggleTheme() {
   let c = document.documentElement.getAttribute('data-theme');
   let n = c === 'dark' ? 'light' : 'dark';
@@ -703,10 +783,15 @@ function toast(msg) {
   setTimeout(() => t.classList.remove('show'), 2000);
 }
 
+document.getElementById('msgInput').addEventListener('keydown', e => {
+  if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+});
+
 // 初始化
 loadData();
 if(state.theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
 updateHome();
+document.querySelector('.fab').style.display = 'none';
 </script>
 </body>
 </html>
