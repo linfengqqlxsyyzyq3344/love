@@ -76,21 +76,21 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
 .card-small .bg-icon{position:absolute;right:-10px;bottom:-15px;font-size:5rem;font-weight:800;color:var(--border);opacity:0.3;z-index:1}
 
 /* 4. 功能矩阵 */
-.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:1rem}
-@media(max-width:768px){.feature-grid{grid-template-columns:repeat(4,1fr);gap:0.8rem}}
-.feature-item{background:var(--bg-card);border-radius:1.2rem;padding:2rem 1rem;display:flex;flex-direction:column;align-items:center;gap:0.8rem;cursor:pointer;position:relative;transition:transform 0.2s}
+.feature-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:1rem}
+@media(max-width:768px){.feature-grid{grid-template-columns:repeat(5,1fr);gap:0.5rem}}
+.feature-item{background:var(--bg-card);border-radius:1.2rem;padding:1.5rem 0.5rem;display:flex;flex-direction:column;align-items:center;gap:0.8rem;cursor:pointer;position:relative;transition:transform 0.2s}
 .feature-item:hover{transform:translateY(-5px);background:var(--bg-card-hover)}
-.feature-icon{font-size:2.5rem;color:var(--text-main)}
-.feature-name{font-size:0.9rem;font-weight:600;color:var(--text-sub)}
+.feature-icon{font-size:2rem;color:var(--text-main)}
+.feature-name{font-size:0.8rem;font-weight:600;color:var(--text-sub)}
 .badge{position:absolute;top:10px;right:10px;background:var(--text-sub);color:var(--bg-main);font-size:0.65rem;padding:0.1rem 0.4rem;border-radius:10px;font-weight:700}
 
 /* 底部 Dock */
 .dock-bar{position:fixed; bottom: calc(1rem + env(safe-area-inset-bottom, 15px)); left:50%; transform:translateX(-50%); width:calc(100% - 3rem); max-width:1000px; height:70px; background:var(--nav-bg); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-radius:2rem; display:flex; align-items:center; justify-content:space-between; padding:0 1.5rem; box-shadow:0 10px 30px rgba(0,0,0,0.5); z-index:100; border:1px solid rgba(255,255,255,0.05)}
-.dock-nav{display:flex;gap:2rem}
-.dock-item{background:none;border:none;font-size:1.5rem;color:var(--text-sub);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0.2rem;transition:color 0.2s}
+.dock-nav{display:flex;gap:1.5rem}
+.dock-item{background:none;border:none;font-size:1.4rem;color:var(--text-sub);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:0.2rem;transition:color 0.2s}
 .dock-item.active{color:var(--text-main)}
-.dock-item span{font-size:0.7rem;font-weight:600}
-.dock-theme{background:none;border:none;font-size:1.5rem;color:var(--text-sub);cursor:pointer}
+.dock-item span{font-size:0.65rem;font-weight:600}
+.dock-theme{background:none;border:none;font-size:1.4rem;color:var(--text-sub);cursor:pointer}
 
 /* ================== 字卡与信箱 ================== */
 .zika-tabs{display:flex;gap:1rem;background:var(--bg-card);padding:0.5rem;border-radius:1.5rem;margin-bottom:1rem}
@@ -143,10 +143,27 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
 .role-actions { display:flex; gap:0.5rem; width:100%; justify-content:flex-end; margin-top:0.5rem; border-top:1px dashed var(--border); padding-top:0.8rem;}
 
 .config-box { background: var(--bg-main); border-radius: 1rem; padding: 1rem; margin-top: 0.5rem; display: flex; flex-direction: column; gap: 1rem; }
-.config-row { display: flex; align-items: center; justify-content: space-between; }
+.config-row { display: flex; align-items: center; justify-content:space-between; }
 .config-row label { font-size: 0.9rem; color: var(--text-sub); }
 .config-row input[type="number"] { width: 60px; text-align: center; background: var(--input-bg); border: 1px solid var(--border); color: var(--text-main); border-radius: 0.5rem; padding: 0.4rem; font-size: 0.9rem; outline: none; }
 .config-row input[type="range"] { flex: 1; margin: 0 1rem; accent-color: var(--text-main); }
+
+/* ================== 一起听歌页面 ================== */
+.music-header-card { background: linear-gradient(135deg, #1a2a3a, #141414); border-radius: 2rem; padding: 2rem; display: flex; flex-direction: column; gap: 1rem; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+.music-header-card h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.music-header-card p { font-size: 0.9rem; color: var(--text-sub); }
+.music-player-wrapper { margin-top: 1rem; background: #fff; border-radius: 1rem; overflow: hidden; }
+.music-player-wrapper iframe { width: 100%; height: 86px; border: none; display: block; }
+
+.song-list { display: flex; flex-direction: column; gap: 0.8rem; }
+.song-item { background: var(--bg-card); border-radius: 1rem; padding: 1rem 1.5rem; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: background 0.2s; }
+.song-item:hover { background: var(--bg-card-hover); }
+.song-info { display: flex; flex-direction: column; gap: 0.3rem; flex: 1; min-width: 0; }
+.song-name { font-size: 1rem; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.song-actions { display: flex; gap: 1rem; align-items: center; }
+.like-btn { font-size: 1.2rem; color: var(--text-sub); cursor: pointer; transition: transform 0.2s; }
+.like-btn.liked { color: var(--accent); transform: scale(1.1); }
+.song-add-area { display: flex; gap: 0.5rem; margin-top: 1rem; }
 
 /* ================== 聊天页 ================== */
 #view-chat { max-width: 800px; margin: 0 auto; width: 100%; padding-bottom: 0;}
@@ -157,22 +174,6 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
 .chat-header .av img{width:100%;height:100%;object-fit:cover}
 
 .chat-messages{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:1rem;padding-bottom:1rem; padding-right: 0.5rem;}
-
-/* 音乐面板 */
-.music-input-panel{display:none;padding:0.5rem 0.8rem;background:var(--bg-card);border-radius:1rem;margin-bottom:0.5rem;width:100%;border:1px solid var(--border);align-items:center;gap:0.5rem;}
-.music-input-panel.show{display:flex;}
-.music-input-panel input{flex:1;background:var(--bg-main);border:none;color:var(--text-main);padding:0.5rem;border-radius:0.5rem;font-size:0.85rem;outline:none;}
-
-/* 表情包面板 */
-.emoji-panel{display:none;flex-direction:column;background:var(--bg-card);border-radius:1.2rem;border:1px solid var(--border);margin-bottom:0.5rem;overflow:hidden;width:100%;}
-.emoji-panel.show{display:flex;}
-.emoji-tabs{display:flex;border-bottom:1px solid var(--border);}
-.emoji-tab{flex:1;text-align:center;padding:0.6rem;font-size:0.8rem;color:var(--text-sub);cursor:pointer;font-weight:600;}
-.emoji-tab.active{color:var(--text-main);border-bottom:2px solid var(--text-main);}
-.emoji-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(50px, 1fr));gap:0.5rem;padding:1rem;max-height:200px;overflow-y:auto;}
-.emoji-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:0.5rem;cursor:pointer;border:1px solid transparent;}
-.emoji-grid img:active{transform:scale(0.9);border-color:var(--accent);}
-.emoji-empty{text-align:center;color:var(--text-sub);font-size:0.85rem;padding:1rem;width:100%;}
 
 .msg{display:flex;gap:0.8rem;max-width:80%;animation:msgIn 0.2s}
 .msg.self{align-self:flex-end;flex-direction:row-reverse}
@@ -185,14 +186,22 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
 .bubble{padding:0.8rem 1.2rem;border-radius:1.2rem;font-size:0.95rem;line-height:1.4;word-break:break-word;color:var(--bubble-other-text);background:var(--bubble-other);border-bottom-left-radius:0.2rem}
 .msg.self .bubble{background:var(--bubble-self);color:var(--bubble-self-text);border-bottom-left-radius:1.2rem;border-bottom-right-radius:0.2rem}
 .bubble.zika{background:var(--bg-card);border:1.5px dashed var(--zika-border);color:var(--text-main)}
-
-.bubble.music-bubble { padding: 0.6rem; width: 250px; background: var(--bg-main); border: 1px solid var(--border); }
-.bubble.music-bubble .music-title { font-size: 0.8rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-main); display: flex; align-items: center; gap: 0.3rem; }
-.bubble.music-bubble iframe { width: 100%; height: 70px; border: none; border-radius: 0.5rem; background: #fff; }
+.bubble.like-bubble{background:var(--bg-card);border:1.5px solid var(--accent);color:var(--text-main);display:flex;align-items:center;gap:0.5rem;}
 
 /* 图片表情气泡 */
 .bubble.emoji-bubble { background: transparent; padding: 0; border: none; box-shadow: none; }
 .bubble.emoji-bubble img { max-width: 120px; border-radius: 0.8rem; display: block; }
+
+/* 表情包面板 */
+.emoji-panel{display:none;flex-direction:column;background:var(--bg-card);border-radius:1.2rem;border:1px solid var(--border);margin-bottom:0.5rem;overflow:hidden;width:100%;}
+.emoji-panel.show{display:flex;}
+.emoji-tabs{display:flex;border-bottom:1px solid var(--border);}
+.emoji-tab{flex:1;text-align:center;padding:0.6rem;font-size:0.8rem;color:var(--text-sub);cursor:pointer;font-weight:600;}
+.emoji-tab.active{color:var(--text-main);border-bottom:2px solid var(--text-main);}
+.emoji-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(50px, 1fr));gap:0.5rem;padding:1rem;max-height:200px;overflow-y:auto;}
+.emoji-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:0.5rem;cursor:pointer;border:1px solid transparent;}
+.emoji-grid img:active{transform:scale(0.9);border-color:var(--accent);}
+.emoji-empty{text-align:center;color:var(--text-sub);font-size:0.85rem;padding:1rem;width:100%;}
 
 .chat-input-bar{background:var(--bg-card);border-radius:2rem;padding:0.5rem 0.8rem;display:flex;align-items:flex-end;gap:0.5rem;margin-top:1rem; width: 100%;}
 .chat-input-bar textarea{flex:1;background:none;border:none;color:var(--text-main);font-size:0.95rem;resize:none;outline:none;padding:0.6rem;min-height:40px;max-height:100px}
@@ -259,10 +268,10 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
         </div>
 
         <div class="info-cards">
-          <div class="card-small" onclick="showView('chat')">
-            <h3>今日情话</h3>
-            <p id="homeQuote">暂无字卡</p>
-            <div class="bg-icon">“</div>
+          <div class="card-small" onclick="showView('music')">
+            <h3>一起听歌</h3>
+            <p id="homeMusicStatus">暂无正在播放</p>
+            <div class="bg-icon">🎵</div>
           </div>
           <div class="card-small" onclick="showView('letters')">
             <h3>未读信件</h3>
@@ -273,19 +282,11 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
       </div>
 
       <div class="feature-grid" style="margin-top:1rem;">
-        <div class="feature-item" onclick="showView('chat')">
-          <div class="feature-icon">💬</div><div class="feature-name">聊天</div>
-        </div>
-        <div class="feature-item" onclick="showView('letters')">
-          <div class="feature-icon">✉️</div><div class="feature-name">信箱</div>
-          <div class="badge" id="badgeLetters" style="background:var(--accent);color:#fff;display:none;">0</div>
-        </div>
-        <div class="feature-item" onclick="showView('zika')">
-          <div class="feature-icon">📇</div><div class="feature-name">字卡库</div>
-        </div>
-        <div class="feature-item" onclick="showView('settings')">
-          <div class="feature-icon">⚙️</div><div class="feature-name">设置</div>
-        </div>
+        <div class="feature-item" onclick="showView('chat')"><div class="feature-icon">💬</div><div class="feature-name">聊天</div></div>
+        <div class="feature-item" onclick="showView('music')"><div class="feature-icon">🎵</div><div class="feature-name">听歌</div></div>
+        <div class="feature-item" onclick="showView('letters')"><div class="feature-icon">✉️</div><div class="feature-name">信箱</div><div class="badge" id="badgeLetters" style="background:var(--accent);color:#fff;display:none;">0</div></div>
+        <div class="feature-item" onclick="showView('zika')"><div class="feature-icon">📇</div><div class="feature-name">字卡库</div></div>
+        <div class="feature-item" onclick="showView('settings')"><div class="feature-icon">⚙️</div><div class="feature-name">设置</div></div>
       </div>
     </div>
   </div>
@@ -301,13 +302,6 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
     </div>
     <div class="chat-messages" id="chatMessages"></div>
     
-    <!-- 音乐输入面板 -->
-    <div class="music-input-panel" id="musicInputPanel">
-      <input type="text" id="musicUrlInput" placeholder="粘贴网易云歌曲链接...">
-      <button class="btn-sm primary" onclick="sendMusic()">确定</button>
-      <button class="btn-sm" onclick="document.getElementById('musicInputPanel').classList.remove('show')">取消</button>
-    </div>
-
     <!-- 表情包选择面板 -->
     <div class="emoji-panel" id="emojiPanel">
       <div class="emoji-tabs">
@@ -320,14 +314,47 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
 
     <div class="chat-input-bar">
       <button class="tool" onclick="toggleEmojiPanel()">😊</button>
-      <button class="tool" onclick="document.getElementById('musicInputPanel').classList.toggle('show');document.getElementById('emojiPanel').classList.remove('show')">🎵</button>
       <button class="tool" onclick="triggerAction()">👋</button>
       <textarea id="msgInput" rows="1" placeholder="输入消息..."></textarea>
       <button class="send" onclick="sendMsg()">↑</button>
     </div>
   </div>
 
-  <!-- ================= 视图3：信箱 ================= -->
+  <!-- ================= 视图3：一起听歌 ================= -->
+  <div class="view" id="view-music">
+    <div class="content-wrapper">
+      
+      <!-- 当前播放器 -->
+      <div class="music-header-card">
+        <h2>🎧 一起听歌</h2>
+        <p id="currentPlayingText">选择一首歌，和 TA 一起听吧</p>
+        <div class="music-player-wrapper" id="musicPlayerWrapper" style="display:none;">
+          <iframe id="musicIframe" src="" frameborder="0"></iframe>
+        </div>
+      </div>
+
+      <!-- 添加歌曲 -->
+      <div class="settings-group">
+        <div class="settings-title" style="display:flex; justify-content:space-between;">
+          <span>添加歌曲到歌单</span>
+        </div>
+        <div class="song-add-area">
+          <input type="text" id="newSongUrl" class="input-text" placeholder="粘贴网易云链接或歌曲ID...">
+          <button class="btn-sm primary" onclick="addSongToList()">添加</button>
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-sub); margin-top:-0.5rem;">支持分享链接，例如：https://music.163.com/song?id=123456</div>
+      </div>
+
+      <!-- 歌单列表 -->
+      <div class="settings-group">
+        <div class="settings-title">歌单列表 (点击播放)</div>
+        <div class="song-list" id="songListContainer"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= 视图4：信箱 ================= -->
   <div class="view" id="view-letters">
     <div class="content-wrapper">
       <div id="letterListContainer" class="zika-list"></div>
@@ -338,7 +365,7 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
     </div>
   </div>
 
-  <!-- ================= 视图4：字卡库 ================= -->
+  <!-- ================= 视图5：字卡库 ================= -->
   <div class="view" id="view-zika">
     <div class="content-wrapper">
       <div class="zika-tabs">
@@ -370,7 +397,7 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
   </div>
   <button class="fab" onclick="openAddZikaModal(state.currentChatId)">+</button>
 
-  <!-- ================= 视图5：设置 ================= -->
+  <!-- ================= 视图6：设置 ================= -->
   <div class="view" id="view-settings">
     <div class="content-wrapper">
       <div class="settings-group">
@@ -389,32 +416,22 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
       <!-- 表情包管理 -->
       <div class="settings-group">
         <div class="settings-title">表情包管理</div>
-        
         <div class="settings-item">
-          <div class="settings-left">
-            <h4>公用表情包</h4>
-            <p>所有角色和我都能使用</p>
-          </div>
+          <div class="settings-left"><h4>公用表情包</h4><p>所有角色和我都能使用</p></div>
           <button class="btn-sm primary" onclick="document.getElementById('pubEmojiInput').click()">+ 添加</button>
           <input type="file" id="pubEmojiInput" accept="image/*" multiple style="display:none;" onchange="uploadEmoji(event, 'common')">
         </div>
         <div class="emoji-grid" id="setPubEmojiGrid" style="padding:0.5rem 0; max-height:120px;"></div>
 
         <div class="settings-item" style="margin-top:1rem;">
-          <div class="settings-left">
-            <h4>我的专属表情包</h4>
-            <p>只有我能发，角色不能发</p>
-          </div>
+          <div class="settings-left"><h4>我的专属表情包</h4><p>只有我能发</p></div>
           <button class="btn-sm primary" onclick="document.getElementById('myEmojiInput').click()">+ 添加</button>
           <input type="file" id="myEmojiInput" accept="image/*" multiple style="display:none;" onchange="uploadEmoji(event, 'mine')">
         </div>
         <div class="emoji-grid" id="setMyEmojiGrid" style="padding:0.5rem 0; max-height:120px;"></div>
 
         <div class="settings-item" style="margin-top:1rem;">
-          <div class="settings-left">
-            <h4>当前角色专属表情包</h4>
-            <p>只有这个角色能发</p>
-          </div>
+          <div class="settings-left"><h4>当前角色专属表情包</h4><p>只有这个角色能发</p></div>
           <button class="btn-sm primary" onclick="document.getElementById('charEmojiInput').click()">+ 添加</button>
           <input type="file" id="charEmojiInput" accept="image/*" multiple style="display:none;" onchange="uploadEmoji(event, 'char')">
         </div>
@@ -484,6 +501,7 @@ body{background:var(--bg-main);color:var(--text-main);height:100dvh;display:flex
   <div class="dock-bar">
     <div class="dock-nav">
       <button class="dock-item" onclick="showView('chat')">📱<span>聊天</span></button>
+      <button class="dock-item" onclick="showView('music')">🎧<span>听歌</span></button>
       <button class="dock-item" onclick="showView('letters')">✉️<span>信箱</span></button>
       <button class="dock-item" onclick="showView('zika')">📇<span>字卡</span></button>
       <button class="dock-item" onclick="showView('settings')">⚙️<span>设置</span></button>
@@ -541,24 +559,26 @@ let state = {
   currentChatId: null,
   cards: [],
   commonZikas: [],
-  commonEmojis: [], // 公用
-  myEmojis: []      // 我的专属
+  commonEmojis: [],
+  myEmojis: [],
+  songList: [] // 全局歌单
 };
 
 function initDefault() {
   let id = Date.now().toString();
   state.cards.push({ 
     id: id, name: '新角色', avatar: null, 
-    zikas: [], messages: [], letters: [], exclusiveEmojis: [], // 专属表情包
+    zikas: [], messages: [], letters: [], exclusiveEmojis: [],
     active: { enabled: true, freq: 5, min: 1, max: 2, callRate: 10, lastTime: Date.now() } 
   });
   state.currentChatId = id;
   state.commonZikas = []; 
   state.commonEmojis = [];
   state.myEmojis = [];
+  state.songList = []; 
 }
 
-const STORAGE_KEY = 'mochi_dashboard_v16';
+const STORAGE_KEY = 'mochi_dashboard_v17';
 function loadData(){
   let d = localStorage.getItem(STORAGE_KEY);
   if(d){ 
@@ -574,6 +594,7 @@ function loadData(){
         });
         if(!state.commonEmojis) state.commonEmojis = [];
         if(!state.myEmojis) state.myEmojis = [];
+        if(!state.songList) state.songList = [];
         
         if(!state.cards.find(c => c.id === state.currentChatId)) {
           state.currentChatId = state.cards[0].id;
@@ -595,20 +616,73 @@ function showView(viewId) {
   
   document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
   if(viewId === 'chat') document.querySelectorAll('.dock-item')[0].classList.add('active');
-  if(viewId === 'letters') document.querySelectorAll('.dock-item')[1].classList.add('active');
-  if(viewId === 'zika') document.querySelectorAll('.dock-item')[2].classList.add('active');
-  if(viewId === 'settings') document.querySelectorAll('.dock-item')[3].classList.add('active');
+  if(viewId === 'music') document.querySelectorAll('.dock-item')[1].classList.add('active');
+  if(viewId === 'letters') document.querySelectorAll('.dock-item')[2].classList.add('active');
+  if(viewId === 'zika') document.querySelectorAll('.dock-item')[3].classList.add('active');
+  if(viewId === 'settings') document.querySelectorAll('.dock-item')[4].classList.add('active');
 
   document.querySelector('.fab').style.display = viewId === 'zika' ? 'flex' : 'none';
 
   if(viewId === 'home') updateHome();
   if(viewId === 'chat') { renderChat(); renderEmojiGrid('common'); }
+  if(viewId === 'music') renderMusicPage();
   if(viewId === 'settings') renderSettings();
   if(viewId === 'zika') updateZikaCounts();
   if(viewId === 'letters') { backToLetterList(); renderLetterList(); }
   
-  document.getElementById('musicInputPanel').classList.remove('show');
   document.getElementById('emojiPanel').classList.remove('show');
+}
+
+// ================= 音乐页面逻辑 =================
+function renderMusicPage() {
+    let listBox = document.getElementById('songListContainer');
+    if(!state.songList || state.songList.length === 0) {
+        listBox.innerHTML = `<div style="text-align:center; color:var(--text-sub); padding:2rem;">歌单空空的，快添加一首歌吧</div>`;
+        return;
+    }
+    
+    listBox.innerHTML = state.songList.map((song, idx) => `
+        <div class="song-item" onclick="playSong(${idx})">
+            <div class="song-info">
+                <div class="song-name">${song.name}</div>
+                <div style="font-size:0.7rem; color:var(--text-sub);">ID: ${song.id}</div>
+            </div>
+            <div class="song-actions">
+                <div class="like-btn ${song.liked ? 'liked' : ''}" onclick="toggleSongLike(event, ${idx})">❤️</div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function addSongToList() {
+    let url = document.getElementById('newSongUrl').value.trim();
+    if(!url) return;
+    let songId = parseNetease(url);
+    if(!songId) return toast('无法识别歌曲链接');
+    
+    // 模拟获取歌曲名称
+    let name = prompt("请输入这首歌的名字：", "新歌");
+    if(!name) name = "网易云歌曲";
+    
+    state.songList.push({ id: songId, name: name, liked: false });
+    saveData();
+    document.getElementById('newSongUrl').value = '';
+    renderMusicPage();
+    toast('添加成功');
+}
+
+function toggleSongLike(e, idx) {
+    e.stopPropagation(); // 阻止触发播放
+    state.songList[idx].liked = !state.songList[idx].liked;
+    saveData();
+    renderMusicPage();
+}
+
+function playSong(idx) {
+    let song = state.songList[idx];
+    document.getElementById('currentPlayingText').textContent = `正在播放：${song.name}`;
+    document.getElementById('musicPlayerWrapper').style.display = 'block';
+    document.getElementById('musicIframe').src = `//music.163.com/outchain/player?type=2&id=${song.id}&auto=1&height=66`;
 }
 
 // ================= 表情包核心逻辑 =================
@@ -617,7 +691,6 @@ let currentEmojiTab = 'common';
 function toggleEmojiPanel() {
     let panel = document.getElementById('emojiPanel');
     panel.classList.toggle('show');
-    document.getElementById('musicInputPanel').classList.remove('show');
     if(panel.classList.contains('show')) {
         renderEmojiGrid(currentEmojiTab);
     }
@@ -664,11 +737,10 @@ function sendEmoji(tab, idx) {
     document.getElementById('emojiPanel').classList.remove('show');
 }
 
-// ================= 设置页上传与渲染表情包 =================
+// ================= 设置页上传与渲染 =================
 function renderSettings() {
   document.getElementById('myNameInput').value = state.myName;
   
-  // 渲染角色列表
   let box = document.getElementById('roleListContainer');
   box.innerHTML = state.cards.map(c => {
     let isCurrent = c.id === state.currentChatId;
@@ -692,13 +764,11 @@ function renderSettings() {
     </div>
   `}).join('');
 
-  // 更新配置下拉框
   let sel = document.getElementById('activeRoleSelect');
   sel.innerHTML = state.cards.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
   sel.value = state.currentChatId;
   renderActiveConfig();
 
-  // 渲染设置页表情包网格
   renderSetEmojiGrid('setPubEmojiGrid', state.commonEmojis, 'common');
   renderSetEmojiGrid('setMyEmojiGrid', state.myEmojis, 'mine');
   let curChat = state.cards.find(c => c.id === state.currentChatId);
@@ -751,32 +821,6 @@ function deleteEmoji(type, idx) {
     else if(type === 'char') chat.exclusiveEmojis.splice(idx, 1);
     
     saveData(); renderSettings();
-}
-
-// ================= 音乐逻辑 =================
-function parseNetease(url) {
-    if (!url) return null;
-    const s = url.trim();
-    if (/^\d+$/.test(s)) return s;
-    const m = s.match(/[?&]id=(\d+)/);
-    if (m) return m[1];
-    const m2 = s.match(/\/song\/(\d+)/);
-    if (m2) return m2[1];
-    return null;
-}
-
-function sendMusic() {
-    let url = document.getElementById('musicUrlInput').value.trim();
-    if (!url) return;
-    let songId = parseNetease(url);
-    if (!songId) return toast('无法识别链接');
-    
-    let chat = state.cards.find(c => c.id === state.currentChatId);
-    chat.messages.push({ sender: 'self', isMusic: true, musicId: songId, time: Date.now() });
-    
-    saveData(); renderChat();
-    document.getElementById('musicUrlInput').value = '';
-    document.getElementById('musicInputPanel').classList.remove('show');
 }
 
 // ================= 拖拽悬浮窗 =================
@@ -845,6 +889,17 @@ function saveZika() {
     if(chat) { if(!chat.zikas) chat.zikas = []; chat.zikas.push(...lines); }
   }
   saveData(); document.getElementById('addZikaInput').value = ''; renderZikaListInModal(); updateZikaCounts(); updateHome();
+}
+
+function parseNetease(url) {
+    if (!url) return null;
+    const s = url.trim();
+    if (/^\d+$/.test(s)) return s;
+    const m = s.match(/[?&]id=(\d+)/);
+    if (m) return m[1];
+    const m2 = s.match(/\/song\/(\d+)/);
+    if (m2) return m2[1];
+    return null;
 }
 
 // ================= 通话与信件 =================
@@ -927,7 +982,7 @@ function simulateLetters() {
   toast('已收到新信件！');
 }
 
-// ================= 定时器：主动消息 & 随机表情 =================
+// ================= 定时器：主动消息 & 随机点赞 =================
 setInterval(() => {
   let now = Date.now();
   state.cards.forEach(chat => {
@@ -941,19 +996,35 @@ setInterval(() => {
       for(let i = 0; i < count; i++) {
         setTimeout(() => {
           let r = Math.random();
-          // 50%概率发字卡，20%概率发表情包，30%概率发默认文本
-          if(r < 0.5) {
+          
+          // 【核心更新】：角色随机点赞歌曲的逻辑 (30% 概率)
+          if(r < 0.3 && state.songList.length > 0) {
+              let songIdx = Math.floor(Math.random() * state.songList.length);
+              let song = state.songList[songIdx];
+              if(!song.liked) {
+                  song.liked = true;
+                  saveData();
+                  // 在聊天里发一条系统提示
+                  chat.messages.push({ sender: 'other', text: `我点赞了歌曲《${song.name}》❤️`, isLikeMsg: true, time: Date.now() });
+                  if(document.getElementById('view-chat').classList.contains('active')) renderChat();
+              }
+          } 
+          // 发字卡 (40% 概率)
+          else if(r < 0.7) {
              let pool = [...state.commonZikas, ...(chat.zikas || [])];
              if(pool.length > 0) {
                 chat.messages.push({ sender: 'other', text: pool[Math.floor(Math.random()*pool.length)], isZika: true, time: Date.now() });
              }
-          } else if (r < 0.7) {
-             // 角色能发的表情包：公用 + TA的专属
+          } 
+          // 发表情包 (20% 概率)
+          else if(r < 0.9) {
              let emojiPool = [...state.commonEmojis, ...(chat.exclusiveEmojis || [])];
              if(emojiPool.length > 0) {
                 chat.messages.push({ sender: 'other', text: emojiPool[Math.floor(Math.random()*emojiPool.length)], isEmojiImage: true, time: Date.now() });
              }
-          } else {
+          }
+          // 普通文本 (10% 概率)
+          else {
              let txts = ['嗯嗯', '哈哈', '在干嘛呢'];
              chat.messages.push({ sender: 'other', text: txts[Math.floor(Math.random()*txts.length)], time: Date.now() });
           }
@@ -961,18 +1032,13 @@ setInterval(() => {
           saveData();
           if(state.currentChatId === chat.id && document.getElementById('view-chat').classList.contains('active')) renderChat();
           updateHome();
+          if(document.getElementById('view-music').classList.contains('active')) renderMusicPage();
         }, i * 1500);
       }
       
       if(Math.random() * 100 < (chat.active.callRate || 10)) {
          setTimeout(() => triggerCall(chat), count * 1500 + 1000);
       }
-    }
-    
-    if(!chat.lastLetterCheck) chat.lastLetterCheck = now;
-    if(now - chat.lastLetterCheck > 10 * 60 * 1000) {
-      chat.lastLetterCheck = now;
-      if(Math.random() < 0.2) { generateLetter(chat); saveData(); updateHome(); if(document.getElementById('view-letters').classList.contains('active')) renderLetterList(); }
     }
   });
 }, 10000);
@@ -987,6 +1053,10 @@ function updateHome() {
   let pool = [...state.commonZikas, ...(chat.zikas || [])];
   document.getElementById('homeQuote').textContent = pool.length ? pool[Math.floor(Math.random()*pool.length)] : '暂无字卡';
   
+  // 最近播放的歌曲
+  let playingSong = state.songList.find(s => s.liked) || state.songList[0];
+  document.getElementById('homeMusicStatus').textContent = playingSong ? playingSong.name : '暂无正在播放';
+
   let unread = getTotalUnreadLetters();
   document.getElementById('homeUnreadLetters').textContent = unread + ' 封';
   let badge = document.getElementById('badgeLetters');
@@ -1012,15 +1082,12 @@ function renderChat() {
     let bubbleContent = '';
     let bubbleClass = '';
     
-    if (m.isMusic) {
-        bubbleClass = 'music-bubble';
-        bubbleContent = `
-            <div class="music-title">🎵 一起听歌</div>
-            <iframe src="//music.163.com/outchain/player?type=2&id=${m.musicId}&auto=0&height=66" frameborder="0"></iframe>
-        `;
-    } else if (m.isEmojiImage) {
+    if (m.isEmojiImage) {
         bubbleClass = 'emoji-bubble';
         bubbleContent = `<img src="${m.text}">`;
+    } else if (m.isLikeMsg) {
+        bubbleClass = 'like-bubble';
+        bubbleContent = `<span style="font-size:1.2rem;">❤️</span> ${m.text}`;
     } else {
         bubbleContent = m.text;
         if(m.isZika) bubbleClass = 'zika';
